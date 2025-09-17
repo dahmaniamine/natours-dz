@@ -1,0 +1,31 @@
+extends base 
+
+block content
+  .section.section--centered
+    .form-container
+      h2.heading-secondary.h2_create Edit User
+
+      form.form
+        .form__group
+          label.form__label(for='name') Name
+          input.form__input(type='text', name='name', id='name', required, value=user.name)
+
+        .form__group
+          label.form__label(for='email') Email address
+          input.form__input(type='email', name='email', id='email', required, value=user.email)
+
+        .form__group
+          label.form__label(for='role') Role
+          select.form__input(name='role', id='role', required)
+            option(value='user', selected=user.role==='user') User
+            option(value='guide', selected=user.role==='guide') Guide
+            option(value='lead-guide', selected=user.role==='lead-guide') Lead Guide
+            option(value='admin', selected=user.role==='admin') Admin
+
+        .form__group
+          label.form__label(for='photo') Profile Photo
+          input.form__input(type='file', name='photo', id='photo', accept='image/*')
+          if user.photo
+            img(src=`/img/users/${user.photo}`, alt='Current photo', style='width:64px;height:64px;margin-top:8px;border-radius:50%;box-shadow:0 0 0 3px #1ed76044;')
+
+        button.btn.btn--green.btn--primary.EditUser(type='submit', data-userid=user.id) Save 

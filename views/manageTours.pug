@@ -1,0 +1,39 @@
+extends base
+
+block content
+  main.mainn
+    .user-view
+      .user-view__content
+        .user-view__form-container
+          h2.heading-secondary.ma-bt-md Manage Tours
+
+          //- Bouton "Ajouter un tour"
+          .action-bar
+            a.btn.btn--primary(href='/addTour')
+              svg.icon
+                use(xlink:href='img/icons.svg#icon-plus')
+              | Add New Tour
+
+          //- Liste des tours
+          if tours.length === 0
+            p.text-center No tours found.
+          else
+            .tour-grid
+              each tour in tours
+                .tour-card
+                  .tour-card__image
+                    img(src=`/img/tours/${tour.imageCover}`, alt='Tour image')
+                  .tour-card__info
+                    h3.tour-card__title #{tour.name}
+                    p.tour-card__details 
+                      | #{tour.duration} days · 
+                      span.price $#{tour.price}
+                  .tour-card__actions
+                    a.btn.btn--blue#edit(href=`/EditTour/${tour.id}`)
+                      svg.icon
+                        use(xlink:href='img/icons.svg#icon-edit')
+                      | Edit
+                    button.btn.btn--red.btn-deletee(data-tours=`${tour.id}`)
+                      svg.icon
+                        use(xlink:href='img/icons.svg#icon-trash')
+                      | Delete

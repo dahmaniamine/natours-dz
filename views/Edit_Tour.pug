@@ -1,0 +1,72 @@
+extends base 
+
+block content
+  .section.section--centered
+    .form-container
+      h2.heading-secondary.h2_create #{tour.name} Tour
+
+      form.form(method='POST', action='/api/v1/tours', enctype='multipart/form-data')
+        .form__group
+          label.form__label(for='name') Name
+          input.form__input(type='text' name='name' id='name' required)
+
+        .form__group
+          label.form__label(for='price') Price
+          input.form__input(type='number' name='price' id='price' required)
+
+        .form__group
+          label.form__label(for='duration') Duration (in days)
+          input.form__input(type='number' name='duration' id='duration' required)
+
+        .form__group
+          label.form__label(for='maxGroupSize') Max Group Size
+          input.form__input(type='number' name='maxGroupSize' id='maxGroupSize' required)
+
+        .form__group
+          label.form__label(for='difficulty') Difficulty
+          select.form__input(name='difficulty' id='difficulty')
+            option(value='easy') Easy
+            option(value='medium') Medium
+            option(value='hard') Hard
+
+        .form__group
+          label.form__label(for='summary') Summary
+          textarea.form__input(name='summary' id='summary' required)
+
+        .form__group
+          label.form__label(for='description') Description
+          textarea.form__input(name='description' id='description' required)
+
+        .form__group
+          label.form__label(for='ratingsAverage') Ratings Average
+          input.form__input(type='number' step='0.1' name='ratingsAverage' id='ratingsAverage')
+
+        .form__group
+          label.form__label(for='ratingsQuantity') Ratings Quantity
+          input.form__input(type='number' name='ratingsQuantity' id='ratingsQuantity')
+
+        .form__group
+          label.form__label(for='guides') Guides
+          input.form__input(type='text' name='guides' id='guides' placeholder='id for user , id2')
+
+        .form__group
+          label.form__label(for='locations') locations
+          input.form__input(type='text' name='locations' id='locations' )
+
+        .form__group
+          label.form__label(for='imageCover') Image Cover
+          input.form__input(type='file' name='imageCover' id='imageCover' accept='image/*')
+
+        .form__group
+          label.form__label(for='images') Images (jusqu’à 3)
+          input.form__input(type='file' name='images' id='images' accept='image/*' multiple)
+
+        .form__group
+          label.form__label(for='startDates') Start Dates (YYYY-MM-DD)
+          input.form__input(type='text' name='startDates' id='startDates' placeholder='2025-08-01,2025-09-15')
+
+        .form__group
+          label.form__label(for='secretTour') Secret Tour?
+          input(type='checkbox' name='secretTour' id='secretTour')
+
+        button.btn.btn--green.btn--primary.btn_Edit(type='submit', data-tourid=tour.id) Edit Tour

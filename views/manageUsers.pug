@@ -1,0 +1,39 @@
+extends base
+
+block content
+  main.mainn
+    .user-view
+      .user-view__content
+        .user-view__form-container
+          h2.heading-secondary.ma-bt-md Manage Users
+
+          .action-bar
+            a.btn.btn--primary(href='/addUser')
+              svg.icon
+                use(xlink:href='img/icons.svg#icon-plus')
+              | Add New User
+
+          if users.length === 0
+            p.text-center No users found.
+          else
+            .user-grid-modern
+              each user in users
+                .user-card-modern
+                  .user-card-modern__header
+                    img.user-card-modern__photo(src=`/img/users/${user.photo || 'default.jpg'}`, alt=user.name)
+                    .user-card-modern__info
+                      h3.user-card-modern__name= user.name
+                      p.user-card-modern__role.badge(role=user.role)= user.role.charAt(0).toUpperCase() + user.role.slice(1)
+                  .user-card-modern__email
+                    svg.icon
+                      use(xlink:href='img/icons.svg#icon-mail')
+                    | #{user.email}
+                  .user-card-modern__footer
+                      a.btn-modern.btn-modern--edit(href=`/EditUser/${user.id}`)
+                        svg.icon
+                          use(xlink:href='img/icons.svg#icon-edit')
+                        | Edit
+                      button.btn-modern.btn-modern--delete(type="button", data-user=`${user.id}`)
+                        svg.icon
+                          use(xlink:href='img/icons.svg#icon-trash')
+                        | Delete

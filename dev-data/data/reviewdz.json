@@ -1,0 +1,388 @@
+[
+  {
+    "review": "Le lever du soleil à Assekrem est inoubliable, j’ai adoré l’ambiance du désert.",
+    "rating": 5,
+    "user": "5c8a1dfa2f8fb814b56fa181",
+    "tour": "6880f190fcb652f468b0db9a"
+  },
+  {
+    "review": "Marcher sur les traces des Touaregs, c’était un rêve d’enfant devenu réalité.",
+    "rating": 5,
+    "user": "5c8a1e1a2f8fb814b56fa182",
+    "tour": "6880f190fcb652f468b0db9a"
+  },
+  {
+    "review": "Décor lunaire, guides passionnés, cuisine locale savoureuse, à refaire !",
+    "rating": 5,
+    "user": "5c8a24402f8fb814b56fa190",
+    "tour": "6880f190fcb652f468b0db9a"
+  },
+  {
+    "review": "Un peu de fatigue à cause de la chaleur mais paysages spectaculaires.",
+    "rating": 4,
+    "user": "5c8a1ec62f8fb814b56fa183",
+    "tour": "6880f190fcb652f468b0db9a"
+  },
+  {
+    "review": "On se sent tout petit face à l’immensité du Sahara, expérience unique !",
+    "rating": 5,
+    "user": "5c8a211f2f8fb814b56fa188",
+    "tour": "6880f190fcb652f468b0db9a"
+  },
+  {
+    "review": "La nuit sous les étoiles, autour du feu, reste mon meilleur souvenir.",
+    "rating": 5,
+    "user": "5c8a20d32f8fb814b56fa187",
+    "tour": "6880f190fcb652f468b0db9a"
+  },
+  {
+    "review": "Les peintures rupestres sont fascinantes, à voir absolument.",
+    "rating": 4,
+    "user": "5c8a23c82f8fb814b56fa18d",
+    "tour": "6880f190fcb652f468b0db9a"
+  },
+
+  {
+    "review": "Des randonnées magnifiques entre mer et montagne, paysages variés.",
+    "rating": 5,
+    "user": "5c8a23de2f8fb814b56fa18e",
+    "tour": "6880f190fcb652f468b0db9e"
+  },
+  {
+    "review": "Les villages berbères sont très authentiques et accueillants.",
+    "rating": 4,
+    "user": "5c8a245f2f8fb814b56fa191",
+    "tour": "6880f190fcb652f468b0db9e"
+  },
+  {
+    "review": "Eaux turquoise à Aokas, génial pour la baignade en famille.",
+    "rating": 5,
+    "user": "5c8a1dfa2f8fb814b56fa181",
+    "tour": "6880f190fcb652f468b0db9e"
+  },
+  {
+    "review": "Cap Carbon offre un panorama impressionnant sur la Méditerranée.",
+    "rating": 5,
+    "user": "5c8a1e1a2f8fb814b56fa182",
+    "tour": "6880f190fcb652f468b0db9e"
+  },
+  {
+    "review": "Marché artisanal de Béjaïa très sympa, bons produits locaux.",
+    "rating": 4,
+    "user": "5c8a24402f8fb814b56fa190",
+    "tour": "6880f190fcb652f468b0db9e"
+  },
+  {
+    "review": "Le parc national de Gouraya est bien entretenu, nature luxuriante.",
+    "rating": 5,
+    "user": "5c8a1ec62f8fb814b56fa183",
+    "tour": "6880f190fcb652f468b0db9e"
+  },
+  {
+    "review": "Belles rencontres, j’ai beaucoup appris sur la culture kabyle.",
+    "rating": 4,
+    "user": "5c8a211f2f8fb814b56fa188",
+    "tour": "6880f190fcb652f468b0db9e"
+  },
+
+  {
+    "review": "Ville vivante, concerts et terrasses le soir, super ambiance.",
+    "rating": 5,
+    "user": "5c8a20d32f8fb814b56fa187",
+    "tour": "6880f190fcb652f468b0dba3"
+  },
+  {
+    "review": "La vue depuis Santa Cruz est incroyable, j’y retournerai.",
+    "rating": 5,
+    "user": "5c8a23c82f8fb814b56fa18d",
+    "tour": "6880f190fcb652f468b0dba3"
+  },
+  {
+    "review": "La plage d’Aïn Turk très animée le week-end, j’ai adoré.",
+    "rating": 4,
+    "user": "5c8a23de2f8fb814b56fa18e",
+    "tour": "6880f190fcb652f468b0dba3"
+  },
+  {
+    "review": "Découverte de la gastronomie oranaise, délicieux poissons grillés.",
+    "rating": 5,
+    "user": "5c8a245f2f8fb814b56fa191",
+    "tour": "6880f190fcb652f468b0dba3"
+  },
+  {
+    "review": "Super sortie en bateau, eaux très claires.",
+    "rating": 4,
+    "user": "5c8a1dfa2f8fb814b56fa181",
+    "tour": "6880f190fcb652f468b0dba3"
+  },
+  {
+    "review": "La ville est propre et moderne, transports faciles.",
+    "rating": 4,
+    "user": "5c8a1e1a2f8fb814b56fa182",
+    "tour": "6880f190fcb652f468b0dba3"
+  },
+  {
+    "review": "Ambiance raï et rencontres chaleureuses, excellent séjour.",
+    "rating": 5,
+    "user": "5c8a24402f8fb814b56fa190",
+    "tour": "6880f190fcb652f468b0dba3"
+  },
+
+  {
+    "review": "Les dunes rouges au coucher du soleil, c’est un spectacle magique.",
+    "rating": 5,
+    "user": "5c8a1ec62f8fb814b56fa183",
+    "tour": "6880f190fcb652f468b0dbad"
+  },
+  {
+    "review": "Nuit sous tente, très bien organisée, sécurité assurée.",
+    "rating": 4,
+    "user": "5c8a211f2f8fb814b56fa188",
+    "tour": "6880f190fcb652f468b0dbad"
+  },
+  {
+    "review": "Oasis très reposante après la balade à dos de dromadaire.",
+    "rating": 5,
+    "user": "5c8a20d32f8fb814b56fa187",
+    "tour": "6880f190fcb652f468b0dbad"
+  },
+  {
+    "review": "Le vieux Ksar vaut vraiment le détour, architecture magnifique.",
+    "rating": 5,
+    "user": "5c8a23c82f8fb814b56fa18d",
+    "tour": "6880f190fcb652f468b0dbad"
+  },
+  {
+    "review": "Rencontres inoubliables avec les habitants de Taghit.",
+    "rating": 5,
+    "user": "5c8a23de2f8fb814b56fa18e",
+    "tour": "6880f190fcb652f468b0dbad"
+  },
+  {
+    "review": "La soirée autour du feu, thé et musique locale, moment fort.",
+    "rating": 5,
+    "user": "5c8a245f2f8fb814b56fa191",
+    "tour": "6880f190fcb652f468b0dbad"
+  },
+  {
+    "review": "Découverte des gravures rupestres, très intéressant.",
+    "rating": 4,
+    "user": "5c8a1dfa2f8fb814b56fa181",
+    "tour": "6880f190fcb652f468b0dbad"
+  },
+
+  {
+    "review": "Le passé andalou de la ville est impressionnant, coup de cœur pour El Mechouar.",
+    "rating": 5,
+    "user": "5c8a1e1a2f8fb814b56fa182",
+    "tour": "6880f190fcb652f468b0dba8"
+  },
+  {
+    "review": "Cascades d’El Ourit très belles, bon moment de détente.",
+    "rating": 4,
+    "user": "5c8a24402f8fb814b56fa190",
+    "tour": "6880f190fcb652f468b0dba8"
+  },
+  {
+    "review": "Guide passionné, a su transmettre l’histoire de Tlemcen.",
+    "rating": 5,
+    "user": "5c8a1ec62f8fb814b56fa183",
+    "tour": "6880f190fcb652f468b0dba8"
+  },
+  {
+    "review": "La médina est propre, sécurisée, gens très accueillants.",
+    "rating": 4,
+    "user": "5c8a211f2f8fb814b56fa188",
+    "tour": "6880f190fcb652f468b0dba8"
+  },
+  {
+    "review": "Beni Add, un lieu mystérieux à visiter au moins une fois.",
+    "rating": 5,
+    "user": "5c8a20d32f8fb814b56fa187",
+    "tour": "6880f190fcb652f468b0dba8"
+  },
+  {
+    "review": "Cuisine locale testée, couscous délicieux !",
+    "rating": 5,
+    "user": "5c8a23c82f8fb814b56fa18d",
+    "tour": "6880f190fcb652f468b0dba8"
+  },
+  {
+    "review": "Très belle architecture et ambiance paisible.",
+    "rating": 5,
+    "user": "5c8a23de2f8fb814b56fa18e",
+    "tour": "6880f190fcb652f468b0dba8"
+  },
+
+  {
+    "review": "La Casbah d’Alger est un vrai labyrinthe historique, super visite guidée.",
+    "rating": 5,
+    "user": "5c8a245f2f8fb814b56fa191",
+    "tour": "6880f190fcb652f468b0dbb5"
+  },
+  {
+    "review": "Jardin d’Essai, un endroit magnifique en pleine ville.",
+    "rating": 5,
+    "user": "5c8a1dfa2f8fb814b56fa181",
+    "tour": "6880f190fcb652f468b0dbb5"
+  },
+  {
+    "review": "Le tramway pratique pour découvrir Alger facilement.",
+    "rating": 4,
+    "user": "5c8a1e1a2f8fb814b56fa182",
+    "tour": "6880f190fcb652f468b0dbb5"
+  },
+  {
+    "review": "Notre-Dame d’Afrique offre une vue imprenable sur la baie.",
+    "rating": 5,
+    "user": "5c8a24402f8fb814b56fa190",
+    "tour": "6880f190fcb652f468b0dbb5"
+  },
+  {
+    "review": "Marché de Bab El Oued, parfait pour acheter des souvenirs.",
+    "rating": 4,
+    "user": "5c8a1ec62f8fb814b56fa183",
+    "tour": "6880f190fcb652f468b0dbb5"
+  },
+  {
+    "review": "J’ai découvert la culture algéroise grâce à cette visite.",
+    "rating": 5,
+    "user": "5c8a211f2f8fb814b56fa188",
+    "tour": "6880f190fcb652f468b0dbb5"
+  },
+  {
+    "review": "Merci au guide, visite très enrichissante et conviviale.",
+    "rating": 5,
+    "user": "5c8a20d32f8fb814b56fa187",
+    "tour": "6880f190fcb652f468b0dbb5"
+  },
+
+  {
+    "review": "Station de Tikejda propre, très bien pour les familles.",
+    "rating": 5,
+    "user": "5c8a23c82f8fb814b56fa18d",
+    "tour": "6880f190fcb652f468b0dbb1"
+  },
+  {
+    "review": "Balade dans la forêt d’Akfadou, on a vu des singes magots !",
+    "rating": 5,
+    "user": "5c8a23de2f8fb814b56fa18e",
+    "tour": "6880f190fcb652f468b0dbb1"
+  },
+  {
+    "review": "Panorama sur tout le Djurdjura depuis le col de Tirourda.",
+    "rating": 5,
+    "user": "5c8a245f2f8fb814b56fa191",
+    "tour": "6880f190fcb652f468b0dbb1"
+  },
+  {
+    "review": "Sentiers de randonnée bien balisés, vue spectaculaire.",
+    "rating": 4,
+    "user": "5c8a1dfa2f8fb814b56fa181",
+    "tour": "6880f190fcb652f468b0dbb1"
+  },
+  {
+    "review": "La neige en hiver, c’est génial pour les enfants.",
+    "rating": 5,
+    "user": "5c8a1e1a2f8fb814b56fa182",
+    "tour": "6880f190fcb652f468b0dbb1"
+  },
+  {
+    "review": "Personnel accueillant à la station, services au top.",
+    "rating": 4,
+    "user": "5c8a24402f8fb814b56fa190",
+    "tour": "6880f190fcb652f468b0dbb1"
+  },
+  {
+    "review": "On a pique-niqué dans la montagne, très beau souvenir.",
+    "rating": 5,
+    "user": "5c8a1ec62f8fb814b56fa183",
+    "tour": "6880f190fcb652f468b0dbb1"
+  },
+
+  {
+    "review": "Annaba c’est vraiment la perle de l’Est, mer limpide et plages propres.",
+    "rating": 5,
+    "user": "5c8a1e1a2f8fb814b56fa182",
+    "tour": "6880f190fcb652f468b0dbb9"
+  },
+  {
+    "review": "Basilique Saint-Augustin : architecture impressionnante.",
+    "rating": 4,
+    "user": "5c8a24402f8fb814b56fa190",
+    "tour": "6880f190fcb652f468b0dbb9"
+  },
+  {
+    "review": "La plage Seraïdi est idéale pour les familles.",
+    "rating": 5,
+    "user": "5c8a1ec62f8fb814b56fa183",
+    "tour": "6880f190fcb652f468b0dbb9"
+  },
+  {
+    "review": "J’ai beaucoup aimé la ville et la nourriture locale.",
+    "rating": 4,
+    "user": "5c8a211f2f8fb814b56fa188",
+    "tour": "6880f190fcb652f468b0dbb9"
+  },
+  {
+    "review": "Le port d’Annaba est agréable pour la promenade.",
+    "rating": 5,
+    "user": "5c8a20d32f8fb814b56fa187",
+    "tour": "6880f190fcb652f468b0dbb9"
+  },
+  {
+    "review": "Eaux turquoises, plage Ain Achir très belle.",
+    "rating": 5,
+    "user": "5c8a23c82f8fb814b56fa18d",
+    "tour": "6880f190fcb652f468b0dbb9"
+  },
+  {
+    "review": "Marché central très vivant, produits frais et accueil chaleureux.",
+    "rating": 5,
+    "user": "5c8a23de2f8fb814b56fa18e",
+    "tour": "6880f190fcb652f468b0dbb9"
+  },
+
+  {
+    "review": "Ghardaïa est pleine de charme, on se sent dans un autre monde.",
+    "rating": 5,
+    "user": "5c8a20d32f8fb814b56fa187",
+    "tour": "6880f190fcb652f468b0dbbd"
+  },
+  {
+    "review": "Le marché couvert est très animé, produits artisanaux au top.",
+    "rating": 4,
+    "user": "5c8a23c82f8fb814b56fa18d",
+    "tour": "6880f190fcb652f468b0dbbd"
+  },
+  {
+    "review": "J’ai adoré Beni Isguen, ses ruelles étroites et ses maisons colorées.",
+    "rating": 5,
+    "user": "5c8a23de2f8fb814b56fa18e",
+    "tour": "6880f190fcb652f468b0dbbd"
+  },
+  {
+    "review": "Séjour très dépaysant, à refaire absolument.",
+    "rating": 5,
+    "user": "5c8a245f2f8fb814b56fa191",
+    "tour": "6880f190fcb652f468b0dbbd"
+  },
+  {
+    "review": "Patrimoine mozabite impressionnant, ville très propre.",
+    "rating": 5,
+    "user": "5c8a1dfa2f8fb814b56fa181",
+    "tour": "6880f190fcb652f468b0dbbd"
+  },
+  {
+    "review": "Les habitants sont accueillants et respectueux des traditions.",
+    "rating": 5,
+    "user": "5c8a1e1a2f8fb814b56fa182",
+    "tour": "6880f190fcb652f468b0dbbd"
+  },
+  {
+    "review": "L’architecture des ksour est unique en Algérie.",
+    "rating": 5,
+    "user": "5c8a24402f8fb814b56fa190",
+    "tour": "6880f190fcb652f468b0dbbd"
+  }
+]

@@ -1,0 +1,35 @@
+extends base 
+
+block content 
+ main.main
+  .signup-container
+    .signup-card
+      h2.heading-secondary.ma-bt-lg Create your account
+      form.form.from_signup
+        .form__group
+          label.form__label(for="name") Full name
+          input#name.form__input(type="text", placeholder="Your full name", required)
+
+        .form__group
+          label.form__label(for="email") Email address
+          input#email.form__input(type="email", placeholder="you@example.com", required)
+
+        .form__group
+          label.form__label(for="password") Password
+          input#password.form__input(type="password", placeholder="••••••••", required minlength="8")
+
+        .form__group
+          label.form__label(for="passwordConfirm") Confirm password
+          input#passwordConfirm.form__input(type="password", placeholder="••••••••", required minlength="8")
+
+        .form__group
+          label.form__label(for="role") Select your role
+          select#role.form__input(name="role", required)
+            option(value="" disabled selected hidden) Select a role
+            option(value="user") User
+            option(value="admin") Admin
+            option(value="guide") Guide
+            option(value="lead-guide") Lead Guide
+
+        .form__group
+          button.btn.btn--green(type="submit") Sign Up

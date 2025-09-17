@@ -1,0 +1,425 @@
+[
+  {
+    "startLocation": {
+      "description": "Tamanrasset, Algérie",
+      "type": "Point",
+      "coordinates": [5.5228, 22.785],
+      "address": "Centre ville, Tamanrasset, Algérie"
+    },
+    "ratingsAverage": 4.9,
+    "ratingsQuantity": 12,
+    "images": ["tour-1-1.jpg", "tour-1-2.jpg", "tour-1-3.jpg"],
+    "startDates": [
+      "2024-11-01T09:00:00.000Z",
+      "2024-12-05T09:00:00.000Z",
+      "2025-01-15T09:00:00.000Z"
+    ],
+    "name": "Sahara Explorer",
+    "duration": 7,
+    "maxGroupSize": 16,
+    "difficulty": "medium",
+    "guides": ["5c8a22c62f8fb814b56fa18b", "5c8a1f4e2f8fb814b56fa185"],
+    "price": 600,
+    "summary": "Adventure through the majestic Algerian Sahara and Tassili n'Ajjer.",
+    "description": "Vivez l'expérience unique du Sahara : dunes, oasis, villages touaregs et peintures rupestres. Randonnée dans le Tassili n'Ajjer et découverte du désert du Hoggar.",
+    "imageCover": "tamanrasset-cover.jpg",
+    "locations": [
+      {
+        "description": "Tamanrasset Centre",
+        "type": "Point",
+        "coordinates": [5.5228, 22.785],
+        "day": 1
+      },
+      {
+        "description": "Assekrem (Hoggar)",
+        "type": "Point",
+        "coordinates": [5.6419, 23.2677],
+        "day": 2
+      },
+      {
+        "description": "Tassili n'Ajjer",
+        "type": "Point",
+        "coordinates": [8.0541, 25.4951],
+        "day": 4
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Bejaia, Algérie",
+      "type": "Point",
+      "coordinates": [5.0567, 36.7518],
+      "address": "Centre ville, Béjaïa, Algérie"
+    },
+    "ratingsAverage": 4.8,
+    "ratingsQuantity": 9,
+    "images": ["tour-2-1.jpg", "tour-2-2.jpg", "tour-2-3.jpg"],
+    "startDates": [
+      "2024-08-10T09:00:00.000Z",
+      "2024-09-15T09:00:00.000Z",
+      "2024-10-20T09:00:00.000Z"
+    ],
+    "name": "Kabylie Nature",
+    "duration": 5,
+    "maxGroupSize": 20,
+    "difficulty": "easy",
+    "guides": ["5c8a21d02f8fb814b56fa189", "5c8a201e2f8fb814b56fa186"],
+    "price": 400,
+    "summary": "Plages et montagnes en Kabylie, de Bejaia à Yemma Gouraya.",
+    "description": "Partez à la découverte des plages paradisiaques de Béjaïa, de la Casbah, du parc national de Gouraya, et des montagnes verdoyantes de Kabylie.",
+    "imageCover": "bejaia-cover.jpg",
+    "locations": [
+      {
+        "description": "Bejaia Ville",
+        "type": "Point",
+        "coordinates": [5.0567, 36.7518],
+        "day": 1
+      },
+      {
+        "description": "Plage d'Aokas",
+        "type": "Point",
+        "coordinates": [5.1825, 36.635],
+        "day": 2
+      },
+      {
+        "description": "Cap Carbon",
+        "type": "Point",
+        "coordinates": [5.0845, 36.8057],
+        "day": 3
+      },
+      {
+        "description": "Parc National de Gouraya",
+        "type": "Point",
+        "coordinates": [5.0707, 36.774],
+        "day": 4
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Oran, Algérie",
+      "type": "Point",
+      "coordinates": [-0.6299, 35.6971],
+      "address": "Centre ville, Oran, Algérie"
+    },
+    "ratingsAverage": 4.7,
+    "ratingsQuantity": 10,
+    "images": ["tour-3-1.jpg", "tour-3-2.jpg", "tour-3-3.jpg"],
+    "startDates": [
+      "2024-07-10T09:00:00.000Z",
+      "2024-08-20T09:00:00.000Z",
+      "2024-09-22T09:00:00.000Z"
+    ],
+    "name": "Oran by the Sea",
+    "duration": 4,
+    "maxGroupSize": 18,
+    "difficulty": "medium",
+    "guides": ["5c8a21d02f8fb814b56fa189", "5c8a23412f8fb814b56fa18c"],
+    "price": 450,
+    "summary": "Oran et ses plages, la corniche et la culture raï.",
+    "description": "Visitez la ville d’Oran, la célèbre Santa Cruz, le front de mer, les plages d’Aïn Turk et la vie nocturne animée.",
+    "imageCover": "oran-cover.jpg",
+    "locations": [
+      {
+        "description": "Oran Ville",
+        "type": "Point",
+        "coordinates": [-0.6299, 35.6971],
+        "day": 1
+      },
+      {
+        "description": "Santa Cruz",
+        "type": "Point",
+        "coordinates": [-0.6294, 35.7129],
+        "day": 2
+      },
+      {
+        "description": "Plage Aïn Turk",
+        "type": "Point",
+        "coordinates": [-0.9121, 35.7598],
+        "day": 3
+      },
+      {
+        "description": "Front de mer Oran",
+        "type": "Point",
+        "coordinates": [-0.6421, 35.7054],
+        "day": 4
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Tlemcen, Algérie",
+      "type": "Point",
+      "coordinates": [-1.3075, 34.8783],
+      "address": "Centre ville, Tlemcen, Algérie"
+    },
+    "ratingsAverage": 4.8,
+    "ratingsQuantity": 8,
+    "images": ["tour-4-1.jpg", "tour-4-2.jpg", "tour-4-3.jpg"],
+    "startDates": [
+      "2024-09-10T09:00:00.000Z",
+      "2024-10-20T09:00:00.000Z",
+      "2024-11-25T09:00:00.000Z"
+    ],
+    "name": "Tlemcen Heritage",
+    "duration": 6,
+    "maxGroupSize": 14,
+    "difficulty": "easy",
+    "guides": ["5c8a22c62f8fb814b56fa18b", "5c8a201e2f8fb814b56fa186"],
+    "price": 500,
+    "summary": "Patrimoine andalou, ruines, mosquées et cascades de Tlemcen.",
+    "description": "Un voyage à travers l’histoire : Palais El Mechouar, Grande Mosquée, cascades d’El Ourit et les grottes de Beni Add.",
+    "imageCover": "tlemcen-cover.jpg",
+    "locations": [
+      {
+        "description": "Tlemcen Ville",
+        "type": "Point",
+        "coordinates": [-1.3075, 34.8783],
+        "day": 1
+      },
+      {
+        "description": "Palais El Mechouar",
+        "type": "Point",
+        "coordinates": [-1.32, 34.8816],
+        "day": 2
+      },
+      {
+        "description": "Cascades d’El Ourit",
+        "type": "Point",
+        "coordinates": [-1.3076, 34.848],
+        "day": 3
+      },
+      {
+        "description": "Grottes de Beni Add",
+        "type": "Point",
+        "coordinates": [-1.2703, 34.8856],
+        "day": 4
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Taghit, Béchar, Algérie",
+      "type": "Point",
+      "coordinates": [-2.0233, 30.9231],
+      "address": "Centre, Taghit, Béchar, Algérie"
+    },
+    "ratingsAverage": 4.9,
+    "ratingsQuantity": 10,
+    "images": ["tour-5-1.jpg", "tour-5-2.jpg", "tour-5-3.jpg"],
+    "startDates": [
+      "2024-10-05T09:00:00.000Z",
+      "2024-11-15T09:00:00.000Z",
+      "2024-12-18T09:00:00.000Z"
+    ],
+    "name": "Taghit Desert Magic",
+    "duration": 5,
+    "maxGroupSize": 12,
+    "difficulty": "medium",
+    "guides": ["5c8a21f22f8fb814b56fa18a", "5c8a201e2f8fb814b56fa186"],
+    "price": 550,
+    "summary": "Le désert doré de Taghit, oasis, dunes et ksar traditionnel.",
+    "description": "Balade dans le vieux Ksar, exploration des dunes, visite des gravures rupestres et oasis de Taghit.",
+    "imageCover": "taghit-cover.jpg",
+    "locations": [
+      {
+        "description": "Taghit Ville",
+        "type": "Point",
+        "coordinates": [-2.0233, 30.9231],
+        "day": 1
+      },
+      {
+        "description": "Ksar Taghit",
+        "type": "Point",
+        "coordinates": [-2.0203, 30.9234],
+        "day": 2
+      },
+      {
+        "description": "Dunes de Taghit",
+        "type": "Point",
+        "coordinates": [-2.0325, 30.9252],
+        "day": 3
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Tikejda, Bouira, Algérie",
+      "type": "Point",
+      "coordinates": [4.1506, 36.4706],
+      "address": "Station de Tikejda, Bouira, Algérie"
+    },
+    "ratingsAverage": 4.6,
+    "ratingsQuantity": 7,
+    "images": ["tour-6-1.jpg", "tour-6-2.jpg", "tour-6-3.jpg"],
+    "startDates": [
+      "2024-12-02T09:00:00.000Z",
+      "2025-01-09T09:00:00.000Z",
+      "2025-02-18T09:00:00.000Z"
+    ],
+    "name": "Tikejda Mountain Adventure",
+    "duration": 4,
+    "maxGroupSize": 15,
+    "difficulty": "difficult",
+    "guides": ["5c8a21f22f8fb814b56fa18a", "5c8a1f4e2f8fb814b56fa185"],
+    "price": 500,
+    "summary": "Randonnée et neige à Tikejda, Djurdjura.",
+    "description": "Découverte de la station de Tikejda, randonnées sur les crêtes du Djurdjura, panoramas et, en hiver, neige.",
+    "imageCover": "tikejda-cover.jpg",
+    "locations": [
+      {
+        "description": "Tikejda Station",
+        "type": "Point",
+        "coordinates": [4.1506, 36.4706],
+        "day": 1
+      },
+      {
+        "description": "Col de Tirourda",
+        "type": "Point",
+        "coordinates": [4.2378, 36.4838],
+        "day": 2
+      },
+      {
+        "description": "Forêt d’Akfadou",
+        "type": "Point",
+        "coordinates": [4.3291, 36.5904],
+        "day": 3
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Alger, Algérie",
+      "type": "Point",
+      "coordinates": [3.0588, 36.7538],
+      "address": "Centre ville, Alger, Algérie"
+    },
+    "ratingsAverage": 4.5,
+    "ratingsQuantity": 11,
+    "images": ["tour-7-1.jpg", "tour-7-2.jpg", "tour-7-3.jpg"],
+    "startDates": [
+      "2024-11-12T09:00:00.000Z",
+      "2024-12-10T09:00:00.000Z",
+      "2025-02-20T09:00:00.000Z"
+    ],
+    "name": "Algiers City Discovery",
+    "duration": 3,
+    "maxGroupSize": 20,
+    "difficulty": "easy",
+    "guides": ["5c8a22c62f8fb814b56fa18b", "5c8a23412f8fb814b56fa18c"],
+    "price": 300,
+    "summary": "Visite de la Casbah, monuments, plages et culture d’Alger.",
+    "description": "Explorez la capitale : Casbah classée UNESCO, Jardin d’Essai, Notre-Dame d’Afrique et la baie d’Alger.",
+    "imageCover": "algiers-cover.jpg",
+    "locations": [
+      {
+        "description": "Casbah d’Alger",
+        "type": "Point",
+        "coordinates": [3.0615, 36.7867],
+        "day": 1
+      },
+      {
+        "description": "Jardin d’Essai",
+        "type": "Point",
+        "coordinates": [3.0684, 36.7483],
+        "day": 2
+      },
+      {
+        "description": "Notre-Dame d’Afrique",
+        "type": "Point",
+        "coordinates": [3.0439, 36.8028],
+        "day": 3
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Annaba, Algérie",
+      "type": "Point",
+      "coordinates": [7.7667, 36.9],
+      "address": "Centre ville, Annaba, Algérie"
+    },
+    "ratingsAverage": 4.8,
+    "ratingsQuantity": 7,
+    "images": ["tour-8-1.jpg", "tour-8-2.jpg", "tour-8-3.jpg"],
+    "startDates": [
+      "2024-07-20T09:00:00.000Z",
+      "2024-09-15T09:00:00.000Z",
+      "2024-10-25T09:00:00.000Z"
+    ],
+    "name": "Annaba Blue Coast",
+    "duration": 4,
+    "maxGroupSize": 18,
+    "difficulty": "easy",
+    "guides": ["5c8a22c62f8fb814b56fa18b", "5c8a1f4e2f8fb814b56fa185"],
+    "price": 450,
+    "summary": "Les plus belles plages et le patrimoine d’Annaba.",
+    "description": "Découvrez le Basilique Saint-Augustin, la Corniche, les plages Seraïdi et Ain Achir.",
+    "imageCover": "annaba-cover.jpg",
+    "locations": [
+      {
+        "description": "Basilique Saint-Augustin",
+        "type": "Point",
+        "coordinates": [7.7297, 36.8689],
+        "day": 1
+      },
+      {
+        "description": "Plage Seraïdi",
+        "type": "Point",
+        "coordinates": [7.734, 36.9239],
+        "day": 2
+      },
+      {
+        "description": "Plage Ain Achir",
+        "type": "Point",
+        "coordinates": [7.757, 36.9265],
+        "day": 3
+      }
+    ]
+  },
+  {
+    "startLocation": {
+      "description": "Ghardaïa, Algérie",
+      "type": "Point",
+      "coordinates": [3.6788, 32.4897],
+      "address": "Centre ville, Ghardaïa, Algérie"
+    },
+    "ratingsAverage": 4.9,
+    "ratingsQuantity": 9,
+    "images": ["tour-9-1.jpg", "tour-9-2.jpg", "tour-9-3.jpg"],
+    "startDates": [
+      "2024-09-12T09:00:00.000Z",
+      "2024-11-22T09:00:00.000Z",
+      "2025-01-15T09:00:00.000Z"
+    ],
+    "name": "Mystic M’zab",
+    "duration": 5,
+    "maxGroupSize": 14,
+    "difficulty": "medium",
+    "guides": ["5c8a21f22f8fb814b56fa18a", "5c8a201e2f8fb814b56fa186"],
+    "price": 480,
+    "summary": "La vallée du M’zab, ses ksours et son architecture unique.",
+    "description": "Explorez Ghardaïa, Beni Isguen, le marché couvert et les ruelles classées UNESCO.",
+    "imageCover": "ghardaia-cover.jpg",
+    "locations": [
+      {
+        "description": "Ghardaïa Ville",
+        "type": "Point",
+        "coordinates": [3.6788, 32.4897],
+        "day": 1
+      },
+      {
+        "description": "Beni Isguen",
+        "type": "Point",
+        "coordinates": [3.6691, 32.4632],
+        "day": 2
+      },
+      {
+        "description": "Marché couvert de Ghardaïa",
+        "type": "Point",
+        "coordinates": [3.685, 32.4895],
+        "day": 3
+      }
+    ]
+  }
+]
