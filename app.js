@@ -17,6 +17,7 @@ const bookingrouter = require('./routers/booking_router');
 const AppError = require('./utiles/appError');
 const GlobalErrorHandler = require('./controllers/errorcontoller');
 
+// start express app
 const app = express();
 
 app.set('view engine', 'pug');
