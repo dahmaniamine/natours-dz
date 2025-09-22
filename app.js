@@ -2,6 +2,7 @@ const path = require('path');
 const express = require('express');
 const morgan = require('morgan');
 const cookie = require('cookie-parser');
+const compression = require('compression');
 
 const ratelimit = require('express-rate-limit');
 const helmet = require('helmet');
@@ -76,6 +77,9 @@ app.use(
     ],
   }),
 );
+
+// compression
+app.use(compression());
 
 //serving static files
 

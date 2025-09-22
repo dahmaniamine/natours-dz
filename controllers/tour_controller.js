@@ -68,7 +68,7 @@ exports.resizeTourimages = catchAsync(async (req, res, next) => {
 
 exports.getmap = catchAsync(async (req, res, next) => {
   const { distance, latlang, unit } = req.params;
-  console.log(distance, latlang, unit);
+  // console.log(distance, latlang, unit);
 
   if (!latlang) {
     return next(
@@ -185,7 +185,7 @@ exports.getStat = catchAsync(async (req, res) => {
       $match: { avgprice: { $gte: 1000 } },
     },
   ]);
-  console.log(req.params);
+  // console.log(req.params);
   res.status(200).json({
     status: 'succes',
     data: stats,

@@ -52,7 +52,7 @@ exports.signUp = catchAsync(async (req, res) => {
     role: req.body.role,
   });
   const url = `${req.protocol}://${req.get('host')}/me`;
-  console.log(url);
+  // console.log(url);
   await new Email(newuser, url).sendWelcome();
 
   res.status(201).json({

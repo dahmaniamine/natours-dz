@@ -32,7 +32,7 @@ const showalert = (type, msg) => {
 const login = async (data) => {
   try {
     const res = await axios.post(
-      'http://127.0.0.1:3000/api/v1/users/login',
+      '/api/v1/users/login',
       data,
     );
 
@@ -49,8 +49,8 @@ const login = async (data) => {
 
 const logout = async () => {
   try {
-    const res = await axios.get('http://127.0.0.1:3000/api/v1/users/logout');
-    console.log(res);
+    const res = await axios.get('/api/v1/users/logout');
+    // console.log(res);
     if (res.data.status === 'success') {
       // location.reload(true);
       location.assign('/');
@@ -80,8 +80,8 @@ const updatSetting = async (data, type, upd) => {
   try {
     const url =
       type === 'password'
-        ? 'http://127.0.0.1:3000/api/v1/users/updatepassword'
-        : 'http://127.0.0.1:3000/api/v1/users/updateMe';
+        ? '/api/v1/users/updatepassword'
+        : '/api/v1/users/updateMe';
 
     const res = await axios.patch(url, data);
 
@@ -99,7 +99,7 @@ const updatSetting = async (data, type, upd) => {
 };
 
 if (updatebtn) {
-  console.log('3abbzett');
+  // console.log('3abbzett');
   updatebtn.addEventListener('submit', (e) => {
     e.preventDefault();
     const form = new FormData();
@@ -139,7 +139,7 @@ if (updatepassword) {
 const signup = async (data) => {
   try {
     const res = await axios.post(
-      'http://127.0.0.1:3000/api/v1/users/signup',
+      '/api/v1/users/signup',
       data,
     );
 
@@ -174,11 +174,11 @@ const booking = async (tourid) => {
   try {
     // get chekout
     const session = await axios.get(
-      `http://127.0.0.1:3000/api/v1/booking/checkout-session/${tourid}`,
+      `/api/v1/booking/checkout-session/${tourid}`,
     );
     -(
       //2 create checkout form
-      console.log('Session ID:', session.data.session.id)
+     // console.log('Session ID:', session.data.session.id)
     );
     await stripe.redirectToCheckout({
       sessionId: session.data.session.id,
@@ -201,7 +201,7 @@ if (bookingbtn) {
 const DeleteTour = async (tourid) => {
   try {
     const res = await axios.delete(
-      `http://127.0.0.1:3000/api/v1/tours/${tourid}`,
+      `/api/v1/tours/${tourid}`,
     );
     if (res.data.status === 'success') {
       showalert('success', 'Tour deleted succeesfuly');
@@ -231,8 +231,8 @@ if (deleteButtons.length) {
 
 const CreateTour = async (dat) => {
   try {
-    const res = await axios.post('http://127.0.0.1:3000/api/v1/tours', dat);
-    console.log(res.data);
+    const res = await axios.post('/api/v1/tours', dat);
+ //   console.log(res.data);
 
     if (res.data.status === 'success') {
       showalert('success', 'Tour Adeed succeesfuly');
@@ -248,7 +248,7 @@ const CreateTour = async (dat) => {
 const EditTour = async (dat, tourid) => {
   try {
     const res = await axios.patch(
-      `http://127.0.0.1:3000/api/v1/tours/${tourid}`,
+      `/api/v1/tours/${tourid}`,
       dat,
     );
     // console.log(res.data);
@@ -384,7 +384,7 @@ if (EditBtn) {
 // Edit Users
 const EditUsers = async (data, userid, hasPhoto) => {
   try {
-    const url = `http://127.0.0.1:3000/api/v1/users/${userid}`;
+    const url = `/api/v1/users/${userid}`;
     const res = await axios.patch(
       url,
       data,
@@ -446,7 +446,7 @@ if (DeletUserBtns) {
       const userid = e.target.dataset.user;
       try {
         const res = await axios.delete(
-          `http://127.0.0.1:3000/api/v1/users/${userid}`,
+          `/api/v1/users/${userid}`,
         );
         if (res.data.status === 'success') {
           showalert('success', 'User deleted successfully');
