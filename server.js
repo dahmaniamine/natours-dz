@@ -19,51 +19,10 @@ if (!dbUri) {
   );
   process.exit(1);
 }
-/*
+
 mongoose
   .connect(dbUri)
   .then(() => console.log('DB connection success'))
-  .catch((err) => {
-    console.error('Mongo connection error:', err);
-    process.exit(1);
-  });
-  */
-mongoose
-  .connect(dbUri, { useNewUrlParser: true, useUnifiedTopology: true })
-  .then(async () => {
-    console.log('DB connection success');
-    console.log('Mongoose DB name:', mongoose.connection.name);
-    console.log('Mongoose readyState:', mongoose.connection.readyState);
-    // show host(s)
-    if (
-      mongoose.connection.client &&
-      mongoose.connection.client.s &&
-      mongoose.connection.client.s.hosts
-    ) {
-      console.log('Connected hosts:', mongoose.connection.client.s.hosts);
-    } else if (mongoose.connection.host) {
-      console.log('Connected host:', mongoose.connection.host);
-    }
-
-    const names = await mongoose.connection.db.listCollections().toArray();
-    console.log(
-      'Collections on server (listCollections):',
-      names.map((n) => n.name),
-    );
-    // sample query for a known collection name (adjust if your collection is 'tours' or 'users')
-    try {
-      const sample = await mongoose.connection.db.collection('tours').findOne();
-      console.log(
-        'Sample document from "tours":',
-        sample ? 'found' : 'no documents',
-      );
-    } catch (err) {
-      console.log(
-        'Error querying "tours" collection (may not exist):',
-        err.message,
-      );
-    }
-  })
   .catch((err) => {
     console.error('Mongo connection error:', err);
     process.exit(1);
