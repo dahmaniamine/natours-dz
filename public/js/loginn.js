@@ -8,6 +8,7 @@ export const login = async (data) => {
     if (res.data.status === 'success') {
       showAlert('success', 'Connexion réussie');
       setTimeout(() => {
+        // eslint-disable-next-line no-restricted-globals
         location.assign('/');
       }, 1200);
     }

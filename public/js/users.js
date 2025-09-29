@@ -11,13 +11,11 @@ export const editUser = async (data, userId, hasPhoto = false) => {
 
     if (res.data.status === 'success') {
       showAlert('success', 'Utilisateur modifié');
+      // eslint-disable-next-line no-restricted-globals
       setTimeout(() => location.assign('/ManageUsers'), 800);
     }
   } catch (err) {
-    showAlert(
-      'error',
-      err.response?.data?.message || 'Erreur modification user',
-    );
+    showAlert('error', err.response.data.message || 'Erreur modification user');
   }
 };
 
@@ -26,12 +24,10 @@ export const deleteUser = async (userId) => {
     const res = await axios.delete(`/api/v1/users/${userId}`);
     if (res.data.status === 'success') {
       showAlert('success', 'Utilisateur supprimé');
+      // eslint-disable-next-line no-restricted-globals
       setTimeout(() => location.assign('/ManageUsers'), 800);
     }
   } catch (err) {
-    showAlert(
-      'error',
-      err.response?.data?.message || 'Erreur suppression user',
-    );
+    showAlert('error', err.response.data.message || 'Erreur suppression user');
   }
 };
