@@ -62,7 +62,7 @@ const TourSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
-
+    /*
     startLocation: {
       type: {
         type: String,
@@ -73,6 +73,7 @@ const TourSchema = new mongoose.Schema(
       adresse: String,
       description: String,
     },
+    */
     locations: [
       {
         type: {
