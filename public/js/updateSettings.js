@@ -8,7 +8,7 @@ export const updateSettings = async (data, type, reload = false) => {
       type === 'password'
         ? '/api/v1/users/updatepassword'
         : '/api/v1/users/updateMe';
-    const res = await axios.patch(`http://127.0.0.1:3000${url}`, data);
+    const res = await axios.patch(`${url}`, data);
 
     if (res.data.status === 'success') {
       showAlert('success', 'Mise à jour réussie');

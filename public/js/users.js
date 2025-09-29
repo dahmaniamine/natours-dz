@@ -7,11 +7,7 @@ export const editUser = async (data, userId, hasPhoto = false) => {
       ? { 'Content-Type': 'multipart/form-data' }
       : { 'Content-Type': 'application/json' };
 
-    const res = await axios.patch(
-      `http://127.0.0.1:3000/api/v1/users/${userId}`,
-      data,
-      { headers },
-    );
+    const res = await axios.patch(`/api/v1/users/${userId}`, data, { headers });
 
     if (res.data.status === 'success') {
       showAlert('success', 'Utilisateur modifié');
@@ -27,9 +23,7 @@ export const editUser = async (data, userId, hasPhoto = false) => {
 
 export const deleteUser = async (userId) => {
   try {
-    const res = await axios.delete(
-      `http://127.0.0.1:3000/api/v1/users/${userId}`,
-    );
+    const res = await axios.delete(`/api/v1/users/${userId}`);
     if (res.data.status === 'success') {
       showAlert('success', 'Utilisateur supprimé');
       setTimeout(() => location.assign('/ManageUsers'), 800);

@@ -3,10 +3,7 @@ import { showAlert } from './showAlert.js';
 
 export const login = async (data) => {
   try {
-    const res = await axios.post(
-      'http://127.0.0.1:3000/api/v1/users/login',
-      data,
-    );
+    const res = await axios.post('/api/v1/users/login', data);
 
     if (res.data.status === 'success') {
       showAlert('success', 'Connexion réussie');
