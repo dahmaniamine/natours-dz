@@ -11,6 +11,14 @@ process.on('uncaughtException', (err) => {
 
 const app = require('./app');
 
+// Validate required env vars (add other keys your app needs)
+const required = ['DATABASE', 'JWT_SECRET', 'EMAIL_FROM'];
+required.forEach((k) => {
+  if (!process.env[k]) {
+    console.warn(`Warning: env var ${k} is not set (may cause runtime errors)`);
+  }
+});
+
 // get DB URI safely
 const dbUri = process.env.DATABASE;
 if (!dbUri) {
@@ -28,9 +36,9 @@ mongoose
     process.exit(1);
   });
 
-const port = 3000 || process.env.Port;
+const port = process.env.PORT || 3000;
 const server = app.listen(port, () => {
-  console.log(`App runing at port ${port}`);
+  console.log(`App running at port ${port}`);
 });
 
 process.on('unhandledRejection', (err) => {
@@ -39,4 +47,10 @@ process.on('unhandledRejection', (err) => {
   server.close(() => {
     process.exit(1);
   });
+});
+
+// optional SIGTERM handler for Heroku restarts
+process.on('SIGTERM', () => {
+  console.log('SIGTERM received: closing server');
+  server.close(() => console.log('Server closed'));
 });
