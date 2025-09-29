@@ -51,6 +51,7 @@ exports.signUp = catchAsync(async (req, res) => {
     passwordChangedat: req.body.passwordChangedat,
     role: req.body.role,
   });
+
   const url = `${req.protocol}://${req.get('host')}/me`;
   // console.log(url);
   await new Email(newuser, url).sendWelcome();
@@ -59,7 +60,7 @@ exports.signUp = catchAsync(async (req, res) => {
     status: 'success',
     newuser,
   });
-  //createtoken(newuser, 200, res);
+  createtoken(newuser, 201, res);
 });
 
 ///////////////////// LOG IN //////////////////////
