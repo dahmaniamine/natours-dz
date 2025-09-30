@@ -41,8 +41,11 @@ const createtoken = (user, statuscode, res) => {
     }); */
 
 //////////////////////// CREATION DE COMPTE ////////////////
-exports.signUp = catchAsync(async (req, res) => {
-  // console.log('jwt_secret:', process.env.jwt_secret);
+exports.signUp = catchAsync(async (req, res, next) => {
+  // DEBUG: log body once while troubleshooting (remove later)
+  console.log('SIGNUP body:', req.body);
+
+  // Create user (assumes User model handles hashing)
   const newuser = await User.create({
     name: req.body.name,
     email: req.body.email,
@@ -52,15 +55,18 @@ exports.signUp = catchAsync(async (req, res) => {
     role: req.body.role,
   });
 
-  const url = `${req.protocol}://${req.get('host')}/me`;
-  // console.log(url);
-  await new Email(newuser, url).sendWelcome();
-
-  res.status(201).json({
-    status: 'success',
-    newuser,
-  });
   createtoken(newuser, 201, res);
+
+  // Send welcome email in background — don't await or throw
+  new Email(newuser, `${req.protocol}://${req.get('host')}/me`)
+    .sendWelcome()
+    .then(() => console.log('Welcome email sent'))
+    .catch((err) =>
+      console.error(
+        'Welcome email failed:',
+        err && err.message ? err.message : err,
+      ),
+    );
 });
 
 ///////////////////// LOG IN //////////////////////
