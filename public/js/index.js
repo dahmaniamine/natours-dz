@@ -37,6 +37,16 @@ const signupForm = document.querySelector('.from_signup');
 if (signupForm) {
   signupForm.addEventListener('submit', (e) => {
     e.preventDefault();
+
+    const btn = signupForm.querySelector('button[type="submit"]');
+    const originalText = btn.textContent;
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }, 3000);
+
     const name = document.getElementById('name').value;
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
