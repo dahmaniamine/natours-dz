@@ -8,7 +8,7 @@ export const signup = async (data) => {
     if (res.data.status === 'success') {
       setTimeout(() => {
         // eslint-disable-next-line no-restricted-globals
-        location.assign('/');
+        location.assign('/login');
       }, 1000);
     }
     showAlert('success', 'Utilisateur créé avec succès');
