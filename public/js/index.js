@@ -66,7 +66,7 @@ if (updateForm) {
   updateForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const btn = updateForm.querySelector('button[type="submit"]');
+    const btn = updateForm.querySelector('.btn-save-settings');
     btn.textContent = 'Processing...';
     btn.disabled = true;
 
@@ -86,13 +86,12 @@ if (updateForm) {
 }
 
 // -------- Update password
-// -------- Update password
 const updatePasswordForm = document.querySelector('.form-user-settings');
 if (updatePasswordForm) {
   updatePasswordForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const btn = updatePasswordForm.querySelector('button[type="submit"]');
+    const btn = updatePasswordForm.querySelector('.btn-save-psw');
     btn.textContent = 'Processing...';
     btn.disabled = true;
 
