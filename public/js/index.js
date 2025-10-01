@@ -35,16 +35,12 @@ if (logoutBtn) logoutBtn.addEventListener('click', logout);
 // -------- Signup
 const signupForm = document.querySelector('.from_signup');
 if (signupForm) {
-  signupForm.addEventListener('submit', (e) => {
+  signupForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const btn = updateForm.querySelector('button[type="submit"]');
+    const btn = signupForm.querySelector('button[type="submit"]');
     btn.textContent = 'Processing...';
     btn.disabled = true;
-    setTimeout(() => {
-      btn.textContent = 'Sign up';
-      btn.disabled = false;
-    }, 3000);
 
     try {
       const name = document.getElementById('name').value;
@@ -53,13 +49,10 @@ if (signupForm) {
       const passwordConfirm = document.getElementById('passwordConfirm').value;
       const role = document.getElementById('role').value;
 
-      signup({ name, email, password, passwordConfirm, role });
+      await signup({ name, email, password, passwordConfirm, role });
 
-      document.getElementById('name').value = '';
-      document.getElementById('email').value = '';
-      document.getElementById('password').value = '';
-      document.getElementById('passwordConfirm').value = '';
-      document.getElementById('role').value = '';
+      // reset inputs
+      signupForm.reset();
     } finally {
       btn.textContent = 'Sign up';
       btn.disabled = false;
@@ -70,19 +63,21 @@ if (signupForm) {
 // -------- Update profile
 const updateForm = document.querySelector('.form-user-data');
 if (updateForm) {
-  updateForm.addEventListener('submit', (e) => {
+  updateForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const btn = updateForm.querySelector('button[type="submit"]');
     btn.textContent = 'Processing...';
     btn.disabled = true;
+
     try {
       const form = new FormData();
       form.append('name', document.getElementById('name').value);
       form.append('email', document.getElementById('email').value);
       const photo = document.getElementById('photo').files[0];
       if (photo) form.append('photo', photo);
-      updateSettings(form, 'data', !!photo);
+
+      await updateSettings(form, 'data', !!photo);
     } finally {
       btn.textContent = 'Save changes';
       btn.disabled = false;
@@ -91,43 +86,46 @@ if (updateForm) {
 }
 
 // -------- Update password
+// -------- Update password
 const updatePasswordForm = document.querySelector('.form-user-settings');
 if (updatePasswordForm) {
   updatePasswordForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+
     const btn = updatePasswordForm.querySelector('button[type="submit"]');
     btn.textContent = 'Processing...';
     btn.disabled = true;
+
     try {
       const currentpassword = document.getElementById('password-current').value;
       const newpassword = document.getElementById('password').value;
       const confirmnewpassword =
         document.getElementById('password-confirm').value;
+
       await updateSettings(
         { currentpassword, newpassword, confirmnewpassword },
         'password',
       );
 
-      document.getElementById('password-current').value = '';
-      document.getElementById('password').value = '';
-      document.getElementById('password-confirm').value = '';
+      updatePasswordForm.reset();
     } finally {
       btn.textContent = 'Save changes';
       btn.disabled = false;
     }
   });
 }
-
 // -------- Booking
 const bookingBtn = document.querySelector('.book-tour');
 if (bookingBtn) {
-  bookingBtn.addEventListener('click', (e) => {
+  bookingBtn.addEventListener('click', async (e) => {
     e.preventDefault();
-    const btn = bookingBtn.querySelector('button[type="submit"]');
+
+    const btn = bookingBtn; //
     btn.textContent = 'Processing...';
     btn.disabled = true;
+
     try {
-      bookTour(bookingBtn.dataset.tour);
+      await bookTour(bookingBtn.dataset.tour);
     } finally {
       btn.textContent = 'Book tour now!';
       btn.disabled = false;
