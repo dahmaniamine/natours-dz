@@ -7,7 +7,6 @@ const User = require('../models/usermodel');
 exports.getViews = catchasync(async (req, res, next) => {
   //1- Get Data
   const tours = await Tour.find(); // 2 -Build template
-  console.log(tours);
 
   //3 Render data using tour data from 1
   res.status(200).render('overview', {

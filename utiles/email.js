@@ -53,23 +53,9 @@ module.exports = class Email {
     };
 
     const t = this.newTransport();
-    /* console.log(
-      'SMTP ->',
-      t.options.host,
-      t.options.port,
-      t.options.secure,
-      process.env.NODE_ENV,
-    );
-    */
+
     await t.verify(); // will throw with the same 451 if you’re out of credits
-    const info = await t.sendMail(mailOption);
-    /* console.log(
-      'accepted:',
-      info.accepted,
-      'rejected:',
-      info.rejected,
-      info.response,
-    );*/
+    await t.sendMail(mailOption);
   }
 
   async sendWelcome() {

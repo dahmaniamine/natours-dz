@@ -42,9 +42,6 @@ const createtoken = (user, statuscode, res) => {
 
 //////////////////////// CREATION DE COMPTE ////////////////
 exports.signUp = catchAsync(async (req, res, next) => {
-  // DEBUG: log body once while troubleshooting (remove later)
-  console.log('SIGNUP body:', req.body);
-
   // Create user (assumes User model handles hashing)
   const newuser = await User.create({
     name: req.body.name,
