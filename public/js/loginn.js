@@ -10,7 +10,7 @@ export const login = async (data) => {
       setTimeout(() => {
         // eslint-disable-next-line no-restricted-globals
         location.assign('/');
-      }, 1200);
+      }, 1200);  
     }
   } catch (err) {
     showAlert('error', err.response.data.message || 'Erreur de connexion');

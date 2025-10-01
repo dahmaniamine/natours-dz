@@ -38,22 +38,32 @@ if (signupForm) {
   signupForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const btn = signupForm.querySelector('button[type="submit"]');
-    const originalText = btn.textContent;
+    const btn = updateForm.querySelector('button[type="submit"]');
     btn.textContent = 'Processing...';
     btn.disabled = true;
     setTimeout(() => {
-      btn.textContent = originalText;
+      btn.textContent = 'Sign up';
       btn.disabled = false;
     }, 3000);
 
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-    const passwordConfirm = document.getElementById('passwordConfirm').value;
-    const role = document.getElementById('role').value;
+    try {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const passwordConfirm = document.getElementById('passwordConfirm').value;
+      const role = document.getElementById('role').value;
 
-    signup({ name, email, password, passwordConfirm, role });
+      signup({ name, email, password, passwordConfirm, role });
+
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('passwordConfirm').value = '';
+      document.getElementById('role').value = '';
+    } finally {
+      btn.textContent = 'Sign up';
+      btn.disabled = false;
+    }
   });
 }
 
@@ -62,12 +72,21 @@ const updateForm = document.querySelector('.form-user-data');
 if (updateForm) {
   updateForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const form = new FormData();
-    form.append('name', document.getElementById('name').value);
-    form.append('email', document.getElementById('email').value);
-    const photo = document.getElementById('photo').files[0];
-    if (photo) form.append('photo', photo);
-    updateSettings(form, 'data', !!photo);
+
+    const btn = updateForm.querySelector('button[type="submit"]');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+    try {
+      const form = new FormData();
+      form.append('name', document.getElementById('name').value);
+      form.append('email', document.getElementById('email').value);
+      const photo = document.getElementById('photo').files[0];
+      if (photo) form.append('photo', photo);
+      updateSettings(form, 'data', !!photo);
+    } finally {
+      btn.textContent = 'Save changes';
+      btn.disabled = false;
+    }
   });
 }
 
@@ -76,14 +95,26 @@ const updatePasswordForm = document.querySelector('.form-user-settings');
 if (updatePasswordForm) {
   updatePasswordForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const currentpassword = document.getElementById('password-current').value;
-    const newpassword = document.getElementById('password').value;
-    const confirmnewpassword =
-      document.getElementById('password-confirm').value;
-    await updateSettings(
-      { currentpassword, newpassword, confirmnewpassword },
-      'password',
-    );
+    const btn = updatePasswordForm.querySelector('button[type="submit"]');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+    try {
+      const currentpassword = document.getElementById('password-current').value;
+      const newpassword = document.getElementById('password').value;
+      const confirmnewpassword =
+        document.getElementById('password-confirm').value;
+      await updateSettings(
+        { currentpassword, newpassword, confirmnewpassword },
+        'password',
+      );
+
+      document.getElementById('password-current').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('password-confirm').value = '';
+    } finally {
+      btn.textContent = 'Save changes';
+      btn.disabled = false;
+    }
   });
 }
 
@@ -92,7 +123,15 @@ const bookingBtn = document.querySelector('.book-tour');
 if (bookingBtn) {
   bookingBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    bookTour(bookingBtn.dataset.tour);
+    const btn = bookingBtn.querySelector('button[type="submit"]');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+    try {
+      bookTour(bookingBtn.dataset.tour);
+    } finally {
+      btn.textContent = 'Book tour now!';
+      btn.disabled = false;
+    }
   });
 }
 
