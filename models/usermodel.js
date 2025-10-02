@@ -7,6 +7,12 @@ const UserSchema = new mongoose.Schema({
   name: {
     type: String,
     required: [true, 'User must have a name'],
+    validate:{
+      validator: function (val) {
+        return /^[A-Za-z\s]+$/.test(val);
+      },
+      message: 'Name must only contain letters and spaces',
+    },
   },
   email: {
     type: String,
@@ -19,6 +25,13 @@ const UserSchema = new mongoose.Schema({
   photo: {
     type: String,
     default: 'default.jpg',
+    validate: {
+      validator: function (val) {
+        return typeof val === 'string' && val.trim() !== '';
+      },
+      message: 'Photo must be a non-empty string',
+
+    }
   },
   password: {
     type: String,

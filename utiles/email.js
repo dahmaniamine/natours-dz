@@ -54,7 +54,6 @@ module.exports = class Email {
 
     const t = this.newTransport();
 
-    await t.verify(); // will throw with the same 451 if you’re out of credits
     await t.sendMail(mailOption);
   }
 

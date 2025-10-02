@@ -14,19 +14,16 @@ const signToken = (i) =>
     expiresIn: process.env.jwt_expire,
   });
 
-const createtoken = (user, statuscode, res) => {
+const createtoken = (user, statuscode, req, res) => {
   const token = signToken(user._id);
 
-  const cookieoption = {
+  res.cookie('jwt', token, {
     expires: new Date(
       Date.now() + process.env.jwt_cookie_expired * 24 * 60 * 60 * 1000,
     ),
-    // secure: true,
+    secure: req.secure || req.headers['x-forwarded-proto'] === 'https',
     httpOnly: true,
-  };
-
-  if (process.env.NODE_ENV === 'production') cookieoption.secure = true;
-  res.cookie('jwt', token, cookieoption);
+  });
 
   user.password = undefined;
   res.status(statuscode).json({
@@ -52,7 +49,7 @@ exports.signUp = catchAsync(async (req, res, next) => {
     role: req.body.role,
   });
 
-  createtoken(newuser, 201, res);
+  createtoken(newuser, 201, req, res);
 
   // Send welcome email in background — don't await or throw
   new Email(newuser, `${req.protocol}://${req.get('host')}/me`)
@@ -88,7 +85,7 @@ exports.login = async (req, res, next) => {
   }
 
   //3 login
-  createtoken(newuser, 200, res);
+  createtoken(newuser, 200, req, res);
 };
 
 exports.protect = catchAsync(async (req, res, next) => {
@@ -292,5 +289,5 @@ exports.updatepassword = catchAsync(async (req, res, next) => {
   await user.save();
 
   // login a nebe3to token
-  createtoken(user, 200, res);
+  createtoken(user, 200, req, res);
 });

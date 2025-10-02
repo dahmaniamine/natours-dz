@@ -2,7 +2,7 @@
 import axios from 'axios';
 import { showAlert } from './showAlert.js';
 
-const stripe = Stripe('pk_test_...'); // ta clé
+const stripe = Stripe(process.env.STRIPE_SECRET_KEY); // ta clé
 
 export const bookTour = async (tourId) => {
   try {

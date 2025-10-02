@@ -3,6 +3,7 @@ const express = require('express');
 const morgan = require('morgan');
 const cookie = require('cookie-parser');
 const compression = require('compression');
+const cors = require('cors');
 
 const ratelimit = require('express-rate-limit');
 const helmet = require('helmet');
@@ -21,13 +22,32 @@ const GlobalErrorHandler = require('./controllers/errorcontoller');
 // start express app
 const app = express();
 
-app.set('trust proxy', 1);
+app.enable('trust proxy');
 
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.static(path.join(__dirname, 'public')));
 // Global midlware
+app.use(cors());
+/*
+app.use(
+  cors({
+    origin: 'https://www.natours.com',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true, // allow session cookie from browser to pass through
+  }),
+);
+*/
+app.options(
+  '*',
+  cors({
+    origin: 'https://natours-dz-cddb2612aabc.herokuapp.com',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true,
+  }),
+);
+
 //security http
 app.use(helmet());
 
