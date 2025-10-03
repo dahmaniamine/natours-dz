@@ -10,8 +10,8 @@ const Email = require('../utiles/email');
 // jwt.sign({ id } howa jwt.sign({ id: id }
 
 const signToken = (i) =>
-  jwt.sign({ id: i }, process.env.jwt_secret, {
-    expiresIn: process.env.jwt_expire,
+  jwt.sign({ id: i }, process.env.JWT_SECRET, {
+    expiresIn: process.env.JWT_EXPIRE,
   });
 
 const createtoken = (user, statuscode, req, res) => {
@@ -19,7 +19,7 @@ const createtoken = (user, statuscode, req, res) => {
 
   res.cookie('jwt', token, {
     expires: new Date(
-      Date.now() + process.env.jwt_cookie_expired * 24 * 60 * 60 * 1000,
+      Date.now() + process.env.JWT_COOKIE_EXPIRED * 24 * 60 * 60 * 1000,
     ),
     secure: req.secure || req.headers['x-forwarded-proto'] === 'https',
     httpOnly: true,
