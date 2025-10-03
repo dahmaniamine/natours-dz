@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const slugify = require('slugify');
-
+const { validate } = require('./usermodel');
 //const User = require('./usermodel');
 
 const TourSchema = new mongoose.Schema(
@@ -82,22 +82,10 @@ const TourSchema = new mongoose.Schema(
     summary: {
       type: String,
       required: [true, 'tour must have a summary'],
-      validate: {
-        validator: function (val) {
-          return /^[A-Za-z\s,.'-]+$/.test(val);
-        },
-        message: 'Summary must only contain letters and spaces',
-      },
     },
     description: {
       type: String,
       required: [true, 'tour must have a description'],
-      validate: {
-        validator: function (val) {
-          return /^[A-Za-z\s,.'-]+$/.test(val);
-        },
-        message: 'Description must only contain letters and spaces',
-      },
     },
 
     imageCover: {
