@@ -73,21 +73,21 @@ app.use(mongoSanitize());
 
 //data sanitize against xss
 app.use(xss());
-
 app.use((req, res, next) => {
   res.setHeader(
     'Content-Security-Policy',
     "default-src 'self'; " +
       "style-src 'self' https://fonts.googleapis.com https://api.mapbox.com; " +
       "font-src 'self' https://fonts.gstatic.com; " +
-      "script-src 'self' https://js.stripe.com https://api.mapbox.com blob:; " +
+      "script-src 'self' https://js.stripe.com https://api.mapbox.com https://cdnjs.cloudflare.com blob:; " +
       "worker-src 'self' blob:; " +
       'frame-src https://js.stripe.com; ' +
-      "connect-src 'self' https://api.stripe.com https://api.mapbox.com; " +
-      "img-src 'self' data: blob: https://api.mapbox.com;",
+      "connect-src 'self' https://api.stripe.com https://api.mapbox.com https://events.mapbox.com; " +
+      "img-src 'self' data: blob: https://api.mapbox.com https://cdnjs.cloudflare.com;",
   );
   next();
 });
+
 // prevent param
 app.use(
   hpp({
