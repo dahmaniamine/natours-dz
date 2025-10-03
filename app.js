@@ -5,12 +5,12 @@ const cookie = require('cookie-parser');
 const compression = require('compression');
 // eslint-disable-next-line import/no-extraneous-dependencies
 const cors = require('cors');
+const hpp = require('hpp');
 
 const ratelimit = require('express-rate-limit');
 const helmet = require('helmet');
 const mongoSanitize = require('express-mongo-sanitize');
 const xss = require('xss-clean');
-const hpp = require('hpp');
 
 const userrouter = require('./routers/user_router');
 const tourrouter = require('./routers/tour_router');
@@ -29,8 +29,7 @@ app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.static(path.join(__dirname, 'public')));
-// Global midlware
-app.use(cors());
+
 /*
 app.use(
   cors({
@@ -40,6 +39,7 @@ app.use(
   }),
 );
 */
+/*
 app.options(
   '*',
   cors({
@@ -48,6 +48,7 @@ app.options(
     credentials: true,
   }),
 );
+*/
 
 //security http
 app.use(helmet());
