@@ -33,7 +33,7 @@ const createtoken = (user, statuscode, req, res) => {
   });
 };
 
-/* jwt.sign({ id: user._id }, process.env.jwt_secret, {
+/* jwt.sign({ id: user._id }, process.env., {
       expiresIn: process.env.jwt_expire,
     }); */
 
@@ -107,7 +107,7 @@ exports.protect = catchAsync(async (req, res, next) => {
   }
 
   // 2 verificatio token
-  const decoded = await promisify(jwt.verify)(token, process.env.jwt_secret);
+  const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
   //console.log(decoded);
 
   //3 check if user yexister
@@ -135,7 +135,7 @@ exports.Isloggedin = async (req, res, next) => {
 
       const decoded = await promisify(jwt.verify)(
         req.cookies.jwt,
-        process.env.jwt_secret,
+        process.env.JWT_SECRET,
       );
       //console.log(decoded);
 
@@ -235,7 +235,7 @@ exports.resetpassword = catchAsync(async (req, res, next) => {
 
   //4
   const token = signToken(user._id);
-  /* jwt.sign({ id: user._id }, process.env.jwt_secret, {
+  /* jwt.sign({ id: user._id }, process.env., {
       expiresIn: process.env.jwt_expire,
     }); */
   res.status(200).json({
