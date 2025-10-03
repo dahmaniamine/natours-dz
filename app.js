@@ -3,6 +3,7 @@ const express = require('express');
 const morgan = require('morgan');
 const cookie = require('cookie-parser');
 const compression = require('compression');
+// eslint-disable-next-line import/no-extraneous-dependencies
 const cors = require('cors');
 
 const ratelimit = require('express-rate-limit');

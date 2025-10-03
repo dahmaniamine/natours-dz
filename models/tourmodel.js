@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const slugify = require('slugify');
-const { validate } = require('./usermodel');
+
 //const User = require('./usermodel');
 
 const TourSchema = new mongoose.Schema(
@@ -116,19 +116,20 @@ const TourSchema = new mongoose.Schema(
       type: Date,
       default: Date.now(),
       select: false,
-      validate:{
-        validator: function(val){
+      validate: {
+        validator: function (val) {
           return val <= Date.now();
-        }
-      }
+        },
+      },
     },
     startDates: [Date],
     secretTour: {
       type: Boolean,
       default: false,
-    validate: {
-      validator: function (val) {
-        return typeof val === 'boolean';
+      validate: {
+        validator: function (val) {
+          return typeof val === 'boolean';
+        },
       },
     },
     /*
