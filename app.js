@@ -5,12 +5,12 @@ const cookie = require('cookie-parser');
 const compression = require('compression');
 // eslint-disable-next-line import/no-extraneous-dependencies
 const cors = require('cors');
-const hpp = require('hpp');
 
 const ratelimit = require('express-rate-limit');
 const helmet = require('helmet');
 const mongoSanitize = require('express-mongo-sanitize');
 const xss = require('xss-clean');
+const hpp = require('hpp');
 
 const userrouter = require('./routers/user_router');
 const tourrouter = require('./routers/tour_router');
@@ -73,17 +73,18 @@ app.use(mongoSanitize());
 
 //data sanitize against xss
 app.use(xss());
+
 app.use((req, res, next) => {
   res.setHeader(
     'Content-Security-Policy',
     "default-src 'self'; " +
       "style-src 'self' https://fonts.googleapis.com https://api.mapbox.com; " +
       "font-src 'self' https://fonts.gstatic.com; " +
-      "script-src 'self' https://js.stripe.com https://api.mapbox.com https://cdnjs.cloudflare.com blob:; " +
+      "script-src 'self' https://js.stripe.com https://api.mapbox.com blob:; " +
       "worker-src 'self' blob:; " +
       'frame-src https://js.stripe.com; ' +
-      "connect-src 'self' https://api.stripe.com https://api.mapbox.com https://events.mapbox.com; " +
-      "img-src 'self' data: blob: https://api.mapbox.com https://cdnjs.cloudflare.com;",
+      "connect-src 'self' https://api.stripe.com https://api.mapbox.com; " +
+      "img-src 'self' data: blob: https://api.mapbox.com;",
   );
   next();
 });
