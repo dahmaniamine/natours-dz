@@ -20,7 +20,7 @@ required.forEach((k) => {
 });
 
 // get DB URI safely
-const dbUri = process.env.DATABASE_LOCAL;
+const dbUri = process.env.DATABASE;
 if (!dbUri) {
   console.error(
     'FATAL: No database connection string found. Set DATABASE or DATABASE_LOCAL in env (config.env).',
