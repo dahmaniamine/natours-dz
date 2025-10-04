@@ -4,7 +4,7 @@ import { showAlert } from './showAlert.js';
 
 const stripe = Stripe(
   'sk_test_51RjNnrP89dpxXWPjKnTeigNORtOfCg4HlOggDezxWzeYd68ziGEGmdcECcifDezAxk2Gw3bGrdjKGIKOPvtVeMxB00g15Ownzl',
-); // ta clé
+); // Set window.STRIPE_PUBLIC_KEY in your HTML template
 
 export const bookTour = async (tourId) => {
   try {

@@ -1,11 +1,12 @@
+require('dotenv').config();
 const stripe = require('stripe')(
   'sk_test_51RjNnrP89dpxXWPjKnTeigNORtOfCg4HlOggDezxWzeYd68ziGEGmdcECcifDezAxk2Gw3bGrdjKGIKOPvtVeMxB00g15Ownzl',
 );
+const factory = require('../controllers/factorymodel');
 const Tour = require('../models/tourmodel');
 const Booking = require('../models/bookingmodel');
 const catchAsync = require('../utiles/catchAsync');
 const AppError = require('../utiles/appError');
-const factory = require('../controllers/factorymodel');
 
 exports.getcheckoutSession = catchAsync(async (req, res, next) => {
   // 1) Get the currently booked tour
