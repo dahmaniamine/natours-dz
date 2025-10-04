@@ -3,8 +3,8 @@ import axios from 'axios';
 import { showAlert } from './showAlert.js';
 
 const stripe = Stripe(
-  'sk_test_51RjNnrP89dpxXWPjKnTeigNORtOfCg4HlOggDezxWzeYd68ziGEGmdcECcifDezAxk2Gw3bGrdjKGIKOPvtVeMxB00g15Ownzl',
-); // Set window.STRIPE_PUBLIC_KEY in your HTML template
+  'pk_test_51RjNnrP89dpxXWPj6wl1Kvr4ba5PFrQTK7EMBbnhDtFzy8gFRdeczDU62M274etIDVKVNqlvw4BZhE9YH9RhSP0000VbZyzaTF',
+);
 
 export const bookTour = async (tourId) => {
   try {
