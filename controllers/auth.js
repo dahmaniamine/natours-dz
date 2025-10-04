@@ -17,17 +17,23 @@ const signToken = (i) =>
 const createtoken = (user, statuscode, res) => {
   const token = signToken(user._id);
 
+  // parse cookie expiry (days)
+  const cookieDays = Number(process.env.JWT_COOKIE_EXPIRED) || 90; // fallback 90 days
+  const cookieExpiryDate = new Date(
+    Date.now() + cookieDays * 24 * 60 * 60 * 1000,
+  );
+
   const cookieoption = {
-    expires: new Date(
-      Date.now() + process.env.JWT_COOKIE_EXPIRED * 24 * 60 * 60 * 1000,
-    ),
-    // secure: true,
+    expires: cookieExpiryDate,
     httpOnly: true,
   };
 
   if (process.env.NODE_ENV === 'production') cookieoption.secure = true;
+
+  // set cookie
   res.cookie('jwt', token, cookieoption);
 
+  // hide password and send response
   user.password = undefined;
   res.status(statuscode).json({
     status: 'success',
@@ -68,7 +74,7 @@ exports.signUp = catchAsync(async (req, res, next) => {
 
 ///////////////////// LOG IN //////////////////////
 
-exports.login = async (req, res, next) => {
+exports.login = catchAsync(async (req, res, next) => {
   // 1 verifyi si il existe email and password
   const { email, password } = req.body;
   //console.log('email :', email);
@@ -89,7 +95,7 @@ exports.login = async (req, res, next) => {
 
   //3 login
   createtoken(newuser, 200, res);
-};
+});
 
 exports.protect = catchAsync(async (req, res, next) => {
   // 1 recuperer token ou verifier ida yexister
