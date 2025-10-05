@@ -147,53 +147,24 @@ const form = document.querySelector('.create-form');
 if (form) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const tourData = new FormData();
-    tourData.append('name', document.getElementById('name').value);
-    tourData.append('duration', document.getElementById('duration').value);
-    tourData.append(
-      'maxGroupSize',
-      document.getElementById('maxGroupSize').value,
-    );
-    tourData.append('difficulty', document.getElementById('difficulty').value);
-    tourData.append('price', document.getElementById('price').value);
-    tourData.append('summary', document.getElementById('summary').value);
-    tourData.append(
-      'description',
-      document.getElementById('description').value,
-    );
-    tourData.append(
-      'imageCover',
-      document.getElementById('imageCover').files[0],
-    );
-    const images = document.getElementById('images').files;
-    for (let i = 0; i < images.length; i++) {
-      tourData.append('images', images[i]);
-    }
+    const tourData = new FormData(form);
     createTour(tourData);
   });
 }
+const editForm = document.querySelector('.edit-form');
 
-const editBtn = document.querySelector('.btn_Edit');
-if (editBtn) {
-  editBtn.addEventListener('click', (e) => {
+if (editForm) {
+  editForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const fd = new FormData();
-    fd.append('name', document.getElementById('name').value);
-    fd.append('price', document.getElementById('price').value);
-    fd.append('duration', document.getElementById('duration').value);
-    fd.append('maxGroupSize', document.getElementById('maxGroupSize').value);
-    fd.append('difficulty', document.getElementById('difficulty').value);
-    fd.append('summary', document.getElementById('summary').value);
-    fd.append('description', document.getElementById('description').value);
-    fd.append('imageCover', document.getElementById('imageCover').files[0]);
-    fd.append('startDates', document.getElementById('startDates').value);
-    const images = document.getElementById('images').files;
-    for (let i = 0; i < images.length; i++) {
-      fd.append('images', images[i]);
-    }
 
-    const tourId = editBtn.dataset.tourid;
-    editTour(fd, tourId);
+    // Crée automatiquement un FormData avec tous les champs du formulaire
+    const formData = new FormData(editForm);
+
+    // Récupérer l'ID du tour à modifier (par ex. via data attribute)
+    const tourId = editForm.dataset.tourid;
+
+    // Appeler la fonction d’édition
+    editTour(formData, tourId);
   });
 }
 

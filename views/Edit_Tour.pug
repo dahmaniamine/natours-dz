@@ -8,19 +8,19 @@ block content
       form.form(method='POST', action='/api/v1/tours', enctype='multipart/form-data')
         .form__group
           label.form__label(for='name') Name
-          input.form__input(type='text' name='name' placeholder=tour.name  id='name' required)
+          input.form__input(type='text' name='name' value=tour.name id='name' required)
 
         .form__group
           label.form__label(for='price') Price
-          input.form__input(type='number' name='price' placeholder=tour.price id='price' required)
+          input.form__input(type='number' name='price' value=tour.price id='price' required)
 
         .form__group
           label.form__label(for='duration') Duration (in days)
-          input.form__input(type='number' name='duration' placeholder=tour.duration id='duration' required)
+          input.form__input(type='number' name='duration' value=tour.duration id='duration' required)
 
         .form__group
           label.form__label(for='maxGroupSize') Max Group Size
-          input.form__input(type='number' name='maxGroupSize' placeholder=tour.maxGroupSize id='maxGroupSize' required)
+          input.form__input(type='number' name='maxGroupSize' value=tour.maxGroupSize id='maxGroupSize' required)
 
         .form__group
           label.form__label(for='difficulty') Difficulty
@@ -31,27 +31,27 @@ block content
 
         .form__group
           label.form__label(for='summary') Summary
-          textarea.form__input(name='summary' placeholder=tour.summary id='summary' required)
+          textarea.form__input(name='summary' value=tour.summary id='summary' required)
 
         .form__group
           label.form__label(for='description') Description
-          textarea.form__input(name='description' placeholder=tour.description id='description' required)
+          textarea.form__input(name='description' value=tour.description id='description' required)
 
         .form__group
           label.form__label(for='ratingsAverage') Ratings Average
-          input.form__input(type='number' step='0.1' name='ratingsAverage' id='ratingsAverage' placeholder=tour.ratingsAverage required)
+          input.form__input(type='number' step='0.1' name='ratingsAverage' id='ratingsAverage' value=tour.ratingsAverage required)
 
         .form__group
           label.form__label(for='ratingsQuantity') Ratings Quantity
-          input.form__input(type='number' name='ratingsQuantity' id='ratingsQuantity' placeholder=tour.ratingsQuantity required)
+          input.form__input(type='number' name='ratingsQuantity' id='ratingsQuantity' value=tour.ratingsQuantity required)
 
         .form__group
           label.form__label(for='guides') Guides
-          input.form__input(type='text' name='guides' id='guides'  placeholder=tour.guides?tour.guides.map(g => g.id).join(',') : '')
+          input.form__input(type='text' name='guides' id='guides' placeholder='id for user , id2' value=tour.guides?tour.guides.map(g => g.id).join(',') : '')
 
         .form__group
           label.form__label(for='locations') locations
-          input.form__input(type='text', name='locations', id='locations' ,placeholder=tour.locations?tour.locations.map(l=> l.description).join(',') : '')
+          input.form__input(type='text', name='locations', id='locations' ,value=tour.locations?tour.locations.map(l=> l.description).join(',') : '' , placeholder='Ville')
 
         .form__group
           label.form__label(for='imageCover') Image Cover
@@ -63,7 +63,7 @@ block content
 
         .form__group
           label.form__label(for='startDates') Start Dates (YYYY-MM-DD)
-          input.form__input(type='text' , name='startDates' , placeholder=tour.startDates  , id='startDates' )
+          input.form__input(type='text' , name='startDates' , value=tour.startDates?tour.startDates.map(d => d.toISOString().split('T')[0]).join(',') : '' , id='startDates' , placeholder='2025-08-01,2025-09-15')
 
         .form__group
           label.form__label(for='secretTour') Secret Tour?
