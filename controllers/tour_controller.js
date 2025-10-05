@@ -4,61 +4,81 @@ const sharp = require('sharp');
 const factory = require('../controllers/factorymodel');
 const catchAsync = require('../utiles/catchAsync');
 const AppError = require('../utiles/appError');
+const cloudinary = require('../utiles/cloudinary');
 
-/*
-const tours = JSON.parse(
-  fs.readFileSync(`${__dirname}/../dev-data/data/tours-simple.json`),
-);*/
-
+// --- MULTER MEMORY STORAGE ---
 const multerStorage = multer.memoryStorage();
 
 const multerFilter = (req, file, cb) => {
-  if (file.mimetype.startsWith('image')) {
-    cb(null, true);
-  } else {
-    cb(new AppError('only images can uploid ! try again with images'), false);
-  }
+  if (file.mimetype.startsWith('image')) cb(null, true);
+  else cb(new AppError('Only images are allowed!'), false);
 };
 
 const upload = multer({
   storage: multerStorage,
   fileFilter: multerFilter,
 });
-// upload.single => photo wahda  upload.array('images ', 5) ==> bzf les images
-// upload.fields => mixte
+
 exports.uploadTourImages = upload.fields([
   { name: 'imageCover', maxCount: 1 },
-  {
-    name: 'images',
-    maxCount: 3,
-  },
+  { name: 'images', maxCount: 3 },
 ]);
+
 exports.resizeTourimages = catchAsync(async (req, res, next) => {
   if (!req.files) return next();
 
-  // Traitement du cover S'IL existe
+  // ---- COVER ----
   if (req.files.imageCover) {
-    const imageCoverFilename = `tour-${req.params.id}-${Date.now()}-cover.jpeg`;
-    await sharp(req.files.imageCover[0].buffer)
+    const buffer = await sharp(req.files.imageCover[0].buffer)
       .resize(2000, 1333)
       .toFormat('jpeg')
       .jpeg({ quality: 90 })
-      .toFile(`public/img/tours/${imageCoverFilename}`);
-    req.body.imageCover = imageCoverFilename;
+      .toBuffer();
+
+    await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: 'natours/tours',
+          public_id: `tour-${req.params.id}-cover-${Date.now()}`,
+          resource_type: 'image',
+        },
+        (error, result) => {
+          if (error) return reject(error);
+          req.body.imageCover = result.secure_url;
+          resolve();
+        },
+      );
+      stream.end(buffer);
+    });
   }
 
-  // Traitement des autres images S'IL y en a
+  // ---- IMAGES ----
   if (req.files.images) {
     req.body.images = [];
+
     await Promise.all(
       req.files.images.map(async (file, i) => {
-        const filename = `tour-${req.params.id}-${Date.now()}-${i + 1}.jpeg`;
-        await sharp(file.buffer)
+        const buffer = await sharp(file.buffer)
           .resize(2000, 1333)
           .toFormat('jpeg')
           .jpeg({ quality: 90 })
-          .toFile(`public/img/tours/${filename}`);
-        req.body.images.push(filename);
+          .toBuffer();
+
+        await new Promise((resolve, reject) => {
+          const stream = cloudinary.uploader.upload_stream(
+            {
+              folder: 'natours/tours',
+              public_id: `tour-${req.params.id}-${i + 1}-${Date.now()}`,
+              resource_type: 'image',
+            },
+            (error, result) => {
+              if (error) return reject(error);
+              req.body.images.push(result.secure_url);
+              resolve();
+            },
+          );
+          stream.end(buffer);
+        });
       }),
     );
   }

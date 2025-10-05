@@ -1,24 +1,12 @@
-//const express = require('express');
-
+const sharp = require('sharp');
 const User = require('../models/usermodel');
 const factory = require('../controllers/factorymodel');
 const multer = require('multer');
-const sharp = require('sharp');
 const catchAsync = require('../utiles/catchAsync');
 const AppError = require('../utiles/appError');
-/*
-const multerStorage = multer.diskStorage({
-  // cb kima next
-  // cb (lawla ida errerur )
-  destination: (req, file, cb) => {
-    cb(null, 'public/img/users');
-  },
-  filename: (req, file, cb) => {
-    const ext = file.mimetype.split('/')[1];
-    cb(null, `user-${req.user.id}.${ext}`);
-  },
-});
-*/
+const cloudinary = require('../utiles/cloudinary');
+
+//===================== MULTER CONFIG =====================
 const multerStorage = multer.memoryStorage();
 
 const multerFilter = (req, file, cb) => {
@@ -36,20 +24,45 @@ const upload = multer({
 
 exports.uploaduserphoto = upload.single('photo');
 
+//===================== RESIZE + CLOUDINARY UPLOAD =====================
 exports.resizephoto = async (req, res, next) => {
   if (!req.file) return next();
+
   const targetUserId = req.params.id || req.user.id;
-  req.file.filename = `user-${targetUserId}-${Date.now()}.jpg`;
-  await sharp(req.file.buffer)
+
+  // Redimensionner dans Sharp (en mémoire)
+  const buffer = await sharp(req.file.buffer)
     .resize(500, 500)
     .toFormat('jpeg')
     .jpeg({ quality: 90 })
-    .toFile(`public/img/users/${req.file.filename}`);
+    .toBuffer();
 
-  req.body.photo = req.file.filename;
-  next();
+  // Upload vers Cloudinary
+  try {
+    const result = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: 'natours/users',
+          public_id: `user-${targetUserId}-${Date.now()}`,
+          resource_type: 'image',
+        },
+        (error, uploadResult) => {
+          if (error) return reject(error);
+          resolve(uploadResult);
+        },
+      );
+      stream.end(buffer);
+    });
+
+    req.body.photo = result.secure_url; // 🔥 URL Cloudinary
+    next();
+  } catch (err) {
+    console.error('Erreur Cloudinary:', err);
+    next(err);
+  }
 };
 
+//===================== FONCTIONS UTILES =====================
 const filtreobj = (obj, ...allowedField) => {
   const newobj = {};
   Object.keys(obj).forEach((el) => {
@@ -58,28 +71,30 @@ const filtreobj = (obj, ...allowedField) => {
   return newobj;
 };
 
+//===================== CRUD HANDLERS =====================
 exports.get_users = factory.getall(User);
 exports.get_user = factory.getone(User);
 exports.delete_users = factory.deleteone(User);
 exports.update_users = factory.updateone(User);
 
+//===================== USER SELF ACTIONS =====================
 exports.getMe = (req, res, next) => {
   req.params.id = req.user.id;
   next();
 };
+
 exports.updateMe = catchAsync(async (req, res, next) => {
   if (req.body.password || req.body.passwordConfirm) {
     return next(new AppError('enter your name or email', 400));
   }
+
   const filtrebody = filtreobj(req.body, 'email', 'name');
-  if (req.file) filtrebody.photo = req.file.filename;
+  if (req.file) filtrebody.photo = req.body.photo; // ✅ utilise URL Cloudinary
+
   const user = await User.findByIdAndUpdate(req.user.id, filtrebody, {
     new: true,
     runValidators: true,
   });
-
-  //console.log(req.file);
-  //console.log(req.body);
 
   res.status(200).json({
     status: 'success',
@@ -91,6 +106,6 @@ exports.deleteMe = catchAsync(async (req, res, next) => {
   await User.findByIdAndUpdate(req.user.id, { active: false });
 
   res.status(204).json({
-    status: 'succees',
+    status: 'success',
   });
 });
