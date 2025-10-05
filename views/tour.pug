@@ -67,9 +67,9 @@ block content
             if guide
               .overview-box__detail
                 if guide.photo
-                 //- img.overview-box__img(src=`/img/users/${guide.photo}`, alt='Lead guide')
+                  img.overview-box__img(src=`/img/users/${guide.photo}`, alt='Lead guide')
                 else
-                  //-  img.overview-box__img(src='/img/users/default.jpg', alt='Lead guide')
+                   img.overview-box__img(src='/img/users/default.jpg', alt='Lead guide')
                 if guide.role === 'guide'
                   span.overview-box__label Tour guide
                 if guide.role === 'lead-guide'
