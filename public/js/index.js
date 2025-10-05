@@ -186,6 +186,12 @@ if (editBtn) {
     fd.append('summary', document.getElementById('summary').value);
     fd.append('description', document.getElementById('description').value);
     fd.append('imageCover', document.getElementById('imageCover').files[0]);
+    fd.append('startDates', document.getElementById('startDates').value);
+    const images = document.getElementById('images').files;
+    for (let i = 0; i < images.length; i++) {
+      fd.append('images', images[i]);
+    }
+
     const tourId = editBtn.dataset.tourid;
     editTour(fd, tourId);
   });
