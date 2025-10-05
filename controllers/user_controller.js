@@ -24,20 +24,17 @@ const upload = multer({
 
 exports.uploaduserphoto = upload.single('photo');
 
-//===================== RESIZE + CLOUDINARY UPLOAD =====================
-exports.resizephoto = async (req, res, next) => {
+exports.resizephoto = catchAsync(async (req, res, next) => {
   if (!req.file) return next();
 
   const targetUserId = req.params.id || req.user.id;
 
-  // Redimensionner dans Sharp (en mémoire)
   const buffer = await sharp(req.file.buffer)
     .resize(500, 500)
     .toFormat('jpeg')
     .jpeg({ quality: 90 })
     .toBuffer();
 
-  // Upload vers Cloudinary
   try {
     const result = await new Promise((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
@@ -54,13 +51,14 @@ exports.resizephoto = async (req, res, next) => {
       stream.end(buffer);
     });
 
-    req.body.photo = result.secure_url; // 🔥 URL Cloudinary
-    next();
+    req.body.photo = result.secure_url; // ✅ Cloudinary URL
   } catch (err) {
     console.error('Erreur Cloudinary:', err);
-    next(err);
+    return next(new AppError('Erreur lors du téléchargement Cloudinary', 500));
   }
-};
+
+  next(); // ✅ Appelé APRÈS l’upload réussi
+});
 
 //===================== FONCTIONS UTILES =====================
 const filtreobj = (obj, ...allowedField) => {
