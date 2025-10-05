@@ -148,7 +148,6 @@ if (form) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const tourData = new FormData();
-
     tourData.append('name', document.getElementById('name').value);
     tourData.append('duration', document.getElementById('duration').value);
     tourData.append(
@@ -181,6 +180,12 @@ if (editBtn) {
     const fd = new FormData();
     fd.append('name', document.getElementById('name').value);
     fd.append('price', document.getElementById('price').value);
+    fd.append('duration', document.getElementById('duration').value);
+    fd.append('maxGroupSize', document.getElementById('maxGroupSize').value);
+    fd.append('difficulty', document.getElementById('difficulty').value);
+    fd.append('summary', document.getElementById('summary').value);
+    fd.append('description', document.getElementById('description').value);
+    fd.append('imageCover', document.getElementById('imageCover').files[0]);
     const tourId = editBtn.dataset.tourid;
     editTour(fd, tourId);
   });
