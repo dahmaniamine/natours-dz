@@ -42,8 +42,8 @@ const importData = async () => {
 const deletdata = async () => {
   try {
     //await Tour.deleteMany();
-    await Review.deleteMany();
-    // await User.deleteMany();
+    //await Review.deleteMany();
+    await User.deleteMany();
     console.log('data tsuprimate ');
   } catch (err) {
     console.log(err);
