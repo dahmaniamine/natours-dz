@@ -5,7 +5,7 @@ block content
     .form-container
       h2.heading-secondary.h2_create Add New Tour
 
-      form.form(method='POST', action='/api/v1/tours', enctype='multipart/form-data')
+      form.form.create-form(method='POST', action='/api/v1/tours', enctype='multipart/form-data')
         .form__group
           label.form__label(for='name') Name
           input.form__input(type='text' name='name' id='name' required)
@@ -55,11 +55,11 @@ block content
 
         .form__group
           label.form__label(for='imageCover') Image Cover
-          input.form__input(type='text' name='imageCover' id='imageCover' placeholder='image.jpg')
+          input.form__input(type='file' name='imageCover' id='imageCover' accept='image/*' required)
 
         .form__group
           label.form__label(for='images') Images (comma-separated)
-          input.form__input(type='text' name='images' id='images' placeholder='img1.jpg,img2.jpg')
+          input.form__input(type='file' name='images' id='images' accept='image/*' multiple)
 
         .form__group
           label.form__label(for='startDates') Start Dates (YYYY-MM-DD)

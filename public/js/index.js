@@ -143,19 +143,33 @@ document.querySelectorAll('.btn-deletee').forEach((btn) => {
   });
 });
 
-const createBtn = document.querySelector('.btn_Create');
-if (createBtn) {
-  createBtn.addEventListener('click', (e) => {
+const form = document.querySelector('.create-form');
+if (form) {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const tourData = {
-      name: document.getElementById('name').value,
-      price: document.getElementById('price').value,
-      duration: document.getElementById('duration').value,
-      maxGroupSize: document.getElementById('maxGroupSize').value,
-      difficulty: document.getElementById('difficulty').value,
-      summary: document.getElementById('summary').value,
-      description: document.getElementById('description').value,
-    };
+    const tourData = new FormData();
+
+    tourData.append('name', document.getElementById('name').value);
+    tourData.append('duration', document.getElementById('duration').value);
+    tourData.append(
+      'maxGroupSize',
+      document.getElementById('maxGroupSize').value,
+    );
+    tourData.append('difficulty', document.getElementById('difficulty').value);
+    tourData.append('price', document.getElementById('price').value);
+    tourData.append('summary', document.getElementById('summary').value);
+    tourData.append(
+      'description',
+      document.getElementById('description').value,
+    );
+    tourData.append(
+      'imageCover',
+      document.getElementById('imageCover').files[0],
+    );
+    const images = document.getElementById('images').files;
+    for (let i = 0; i < images.length; i++) {
+      tourData.append('images', images[i]);
+    }
     createTour(tourData);
   });
 }
