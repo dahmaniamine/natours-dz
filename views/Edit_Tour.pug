@@ -63,7 +63,7 @@ block content
 
         .form__group
           label.form__label(for='startDates') Start Dates (YYYY-MM-DD)
-          input.form__input(type='text' , name='startDates' , placeholder=tour.startDates?tour.startDates.map(d => d.toISOString().split('T')[0]).join(',') : '' , id='startDates' )
+          input.form__input(type='text' , name='startDates' , placeholder=tour.startDates  , id='startDates' )
 
         .form__group
           label.form__label(for='secretTour') Secret Tour?
