@@ -47,11 +47,11 @@ block content
 
         .form__group
           label.form__label(for='guides') Guides
-          input.form__input(type='text' name='guides' id='guides' value=tour.guides placeholder='id for user , id2')
+          input.form__input(type='text' name='guides' id='guides' placeholder='id for user , id2' value=tour.guides?tour.guides.map(g => g.id).join(',') : '')
 
         .form__group
           label.form__label(for='locations') locations
-          input.form__input(type='text' name='locations' id='locations' value=tour.locations[1]  placeholder='description,day,lat,lng')
+          input.form__input(type='text', name='locations', id='locations' ,value=tour.locations?tour.locations.map(l=> l.description).join(',') : '' , placeholder='Ville')
 
         .form__group
           label.form__label(for='imageCover') Image Cover
@@ -63,7 +63,7 @@ block content
 
         .form__group
           label.form__label(for='startDates') Start Dates (YYYY-MM-DD)
-          input.form__input(type='text' name='startDates' value=tour.startDates id='startDates' placeholder='2025-08-01,2025-09-15')
+          input.form__input(type='text' , name='startDates' , value=tour.startDates?tour.startDates.map(d => d.toISOString().split('T')[0]).join(',') : '' , id='startDates' , placeholder='2025-08-01,2025-09-15')
 
         .form__group
           label.form__label(for='secretTour') Secret Tour?
