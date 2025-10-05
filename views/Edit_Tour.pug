@@ -31,11 +31,11 @@ block content
 
         .form__group
           label.form__label(for='summary') Summary
-          textarea.form__input(name='summary' id='summary' required)=tour.summary
+          textarea.form__input(name='summary' value=tour.summary id='summary' required)
 
         .form__group
           label.form__label(for='description') Description
-          textarea.form__input(name='description' id='description' required)=tour.description
+          textarea.form__input(name='description' value=tour.description id='description' required)
 
         .form__group
           label.form__label(for='ratingsAverage') Ratings Average
@@ -47,7 +47,7 @@ block content
 
         .form__group
           label.form__label(for='guides') Guides
-          input.form__input(type='text' name='guides' id='guides'  placeholder='id for user , id2')=tour.guides
+          input.form__input(type='text' name='guides' id='guides' value=tour.guides placeholder='id for user , id2')
 
         .form__group
           label.form__label(for='locations') locations
