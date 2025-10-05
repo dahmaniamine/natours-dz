@@ -33,6 +33,8 @@ router
   .post(
     auth.protect,
     auth.restrictTo('admin', 'lead'),
+    tourcontroller.uploadTourImages,
+    tourcontroller.resizeTourimages,
     tourcontroller.createTour,
   );
 

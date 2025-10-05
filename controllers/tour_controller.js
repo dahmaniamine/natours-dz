@@ -77,6 +77,7 @@ exports.resizeTourimages = catchAsync(async (req, res, next) => {
               resolve();
             },
           );
+          console.log('Uploading to Cloudinary...');
           stream.end(buffer);
         });
       }),
