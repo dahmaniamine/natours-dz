@@ -74,10 +74,13 @@ if (updateForm) {
       const form = new FormData();
       form.append('name', document.getElementById('name').value);
       form.append('email', document.getElementById('email').value);
-      const photo = document.getElementById('photo').files[0];
-      if (photo) form.append('photo', photo);
 
-      await updateSettings(form, 'data', !!photo);
+      const fileInput = document.getElementById('photo');
+      if (fileInput.files.length > 0) {
+        form.append('photo', fileInput.files[0]); // ✅ important
+      }
+
+      await updateSettings(form, 'data', fileInput.files.length > 0);
     } finally {
       btn.textContent = 'Save changes';
       btn.disabled = false;
