@@ -84,7 +84,7 @@ app.use((req, res, next) => {
       "worker-src 'self' blob:; " +
       'frame-src https://js.stripe.com; ' +
       "connect-src 'self' https://api.stripe.com https://api.mapbox.com; " +
-      "img-src 'self' data: blob: https://api.mapbox.com;",
+      "img-src 'self' data: blob: https://api.mapbox.com https://res.cloudinary.com;",
   );
   next();
 });
