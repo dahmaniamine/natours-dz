@@ -39,7 +39,7 @@ exports.resizeTourimages = catchAsync(async (req, res, next) => {
       const stream = cloudinary.uploader.upload_stream(
         {
           folder: 'natours/tours',
-          public_id: `tour-${req.params.id}-cover-${Date.now()}`,
+          upload_preset: 'natours',
           resource_type: 'image',
         },
         (error, result) => {
@@ -57,7 +57,7 @@ exports.resizeTourimages = catchAsync(async (req, res, next) => {
     req.body.images = [];
 
     await Promise.all(
-      req.files.images.map(async (file, i) => {
+      req.files.images.map(async (file) => {
         const buffer = await sharp(file.buffer)
           .resize(2000, 1333)
           .toFormat('jpeg')
@@ -68,7 +68,7 @@ exports.resizeTourimages = catchAsync(async (req, res, next) => {
           const stream = cloudinary.uploader.upload_stream(
             {
               folder: 'natours/tours',
-              public_id: `tour-${req.params.id}-${i + 1}-${Date.now()}`,
+              upload_preset: 'natours',
               resource_type: 'image',
             },
             (error, result) => {

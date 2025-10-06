@@ -27,8 +27,6 @@ exports.uploaduserphoto = upload.single('photo');
 exports.resizephoto = catchAsync(async (req, res, next) => {
   if (!req.file) return next();
 
-  const targetUserId = req.params.id || req.user.id;
-
   const buffer = await sharp(req.file.buffer)
     .resize(500, 500)
     .toFormat('jpeg')
@@ -40,7 +38,7 @@ exports.resizephoto = catchAsync(async (req, res, next) => {
       const stream = cloudinary.uploader.upload_stream(
         {
           folder: 'natours/users',
-          public_id: `user-${targetUserId}-${Date.now()}`,
+          upload_preset: 'natours',
           resource_type: 'image',
         },
         (error, uploadResult) => {
