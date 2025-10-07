@@ -33,7 +33,7 @@ block content
   section.section-header
     .header__hero
       .header__hero-overlay &nbsp;
-      img.header__hero-img(src=`${tour.imageCover}`, alt= `${tour.name}`)
+      img.header__hero-img(src=tour.imageCover.startsWith('http')? tour.imageCover : `/img/tours/${tour.imageCover}`, alt=tour.name)
 
     .heading-box
       h1.heading-primary
@@ -79,13 +79,12 @@ block content
                 if guide.role === 'lead-guide'
                   span.overview-box__label Lead guide
                 span.overview-box__text= guide.name
-
    
-    .description-box
-      h2.heading-secondary.ma-bt-lg About the #{tour.name} tour
-      - const paragraph = tour.description.split('\n');
-      each pg in paragraph
-        p.description__text= pg
+        .description-box
+          h2.heading-secondary.ma-bt-lg About the #{tour.name} tour
+          - const paragraph = tour.description.split('\n');
+          each pg in paragraph
+            p.description__text= pg
 
   section.section-pictures
     each img , i in tour.images

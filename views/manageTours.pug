@@ -22,7 +22,7 @@ block content
               each tour in tours
                 .tour-card
                   .tour-card__image
-                    img(src=`${tour.imageCover}`, alt='Tour image')
+                    img(src=tour.imageCover.startsWith('http')? tour.imageCover : `/img/tours/${tour.imageCover}`, alt=tour.name)
                   .tour-card__info
                     h3.tour-card__title #{tour.name}
                     p.tour-card__details 

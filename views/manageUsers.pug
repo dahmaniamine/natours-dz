@@ -20,7 +20,7 @@ block content
               each user in users
                 .user-card-modern
                   .user-card-modern__header
-                    img.user-card-modern__photo(src=`${user.photo || 'default.jpg'}`, alt=user.name)
+                    img.user-card-modern__photo(src=user.photo.startsWith('http')? user.photo : `/img/users/${user.photo}` , alt=user.name)
                     .user-card-modern__info
                       h3.user-card-modern__name= user.name
                       p.user-card-modern__role.badge(role=user.role)= user.role.charAt(0).toUpperCase() + user.role.slice(1)

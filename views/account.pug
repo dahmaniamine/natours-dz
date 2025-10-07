@@ -37,7 +37,7 @@ block content
               label.form__label(for='email') Email address
               input#email.form__input(type='email', value=`${user.email}` , required)
             .form__group.form__photo-upload
-              img.form__user-photo(src=`${user.photo}` ,  alt='User photo')
+              img.form__user-photo(src=user.photo.startsWith('http')? user.photo : `/img/users/${user.photo}` , alt=user.name)
               input#photo.form__upload(type='file', name='photo', accept='image/*' )
               label.form__label(for='photo') Choose New Photo
             .form__group.right
