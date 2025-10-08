@@ -156,22 +156,60 @@ if (Createform) {
     }
   });
 }
-
 // Edit Tour
-
 const editForm = document.querySelector('.edit-form');
+
 if (editForm) {
-  editForm.addEventListener('submit', (e) => {
+  editForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // Crée automatiquement un FormData avec tous les champs du formulaire
-    const formData = new FormData(editForm);
+    const btn = editForm.querySelector('.btn_Edit');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
 
-    // Récupérer l'ID du tour à modifier (par ex. via data attribute)
-    const tourId = editForm.dataset.tourid;
+    try {
+      const formData = new FormData();
+      const tourId = btn.dataset.tourid;
 
-    // Appeler la fonction d’édition
-    editTour(formData, tourId);
+      // Champs simples à vérifier
+      const fields = [
+        'name',
+        'duration',
+        'maxGroupSize',
+        'difficulty',
+        'price',
+        'summary',
+        'description',
+        'startDates',
+      ];
+
+      // Ajoute uniquement les champs existants et non vides
+      fields.forEach((field) => {
+        const input = editForm.querySelector(`[name="${field}"]`);
+        if (input && input.value.trim() !== '') {
+          formData.append(field, input.value);
+        }
+      });
+
+      // Gestion de l’image de couverture
+      const imageCover = editForm.querySelector('input[name="imageCover"]');
+      if (imageCover && imageCover.files[0]) {
+        formData.append('imageCover', imageCover.files[0]);
+      }
+
+      // Gestion des images multiples
+      const images = editForm.querySelector('input[name="images"]');
+      if (images && images.files.length > 0) {
+        [...images.files].forEach((file) => formData.append('images', file));
+      }
+
+      await editTour(formData, tourId);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      btn.textContent = 'Edit Tour';
+      btn.disabled = false;
+    }
   });
 }
 
