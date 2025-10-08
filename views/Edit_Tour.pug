@@ -63,18 +63,6 @@ block content
             value=tour.guides ? tour.guides.map(g => g.id).join(',') : ''
           )
 
-        // Locations
-        .form__group
-          label.form__label(for='locations') Locations (format JSON)
-          input.form__input#locations(
-            type='text',
-            name='locations',
-            placeholder='ex: {description: "Ghardaïa Ville", coordinates: [3.678, 32.483]}',
-            value=tour.locations && tour.locations.length
-              ? JSON.stringify(tour.locations)
-              : ''
-          )
-
         // Image cover
         .form__group
           label.form__label(for='imageCover') Image Cover
