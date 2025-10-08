@@ -171,7 +171,7 @@ if (EditTour) {
       const formData = new FormData(EditTour);
 
       // Récupérer l'ID du tour à modifier (par ex. via data attribute)
-      const tourId = EditTour.dataset.tourid;
+      const tourId = btn.dataset.tourid;
 
       // Appeler la fonction d’édition
       editTour(formData, tourId);
@@ -193,7 +193,7 @@ if (EditUser) {
     btn.disabled = true;
     try {
       const formdata = new FormData(EditUser);
-      editUser(formdata, EditUser.dataset.userid);
+      editUser(formdata, btn.dataset.userid);
     } finally {
       btn.textContent = 'Edit User';
       btn.disabled = false;
