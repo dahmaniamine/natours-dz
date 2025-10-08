@@ -8,7 +8,8 @@ block content
           .card__header
             .card__picture
               .card__picture-overlay &nbsp;
-              img.card__picture-img(src=tour.imageCover.startsWith('http')? tour.imageCover : `/img/tours/${tour.imageCover}`, alt=tour.name)
+              - const photoUrl = tour.photo && tour.photo.startsWith('http') ? tour.photo : (tour.photo ? `/img/tours/${tour.photo}` : '/img/tours/default.jpg')
+              img.card__picture-img(src=photoUrl, alt=tour.name)
             h3.heading-tertirary
               span= tour.name
 

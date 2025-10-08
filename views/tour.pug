@@ -9,7 +9,8 @@ mixin cardview(review)
     .reviews__card
       .reviews__avatar
         if review.user.photo
-          img.reviews__avatar-img(src=`/img/users/${review.user.photo}`, alt=review.user.name)
+          - const photoUrl = review.user.photo && review.user.photo.startsWith('http') ? review.user.photo : (review.user.photo ? `/img/users/${review.user.photo}` : '/img/users/default.jpg')
+          img.reviews__avatar-img(src=photoUrl, alt=review.user.name)
         else
           img.reviews__avatar-img(src='/img/users/default.jpg', alt='User')
         h6.reviews__user= review.user.name
@@ -71,7 +72,8 @@ block content
             if guide
               .overview-box__detail
                 if guide.photo
-                  img.overview-box__img(src=`/img/users/${guide.photo}`, alt='Lead guide')
+                  - const photoUrl = guide.photo && guide.photo.startsWith('http') ? guide.photo : (guide.photo ? `/img/users/${guide.photo}` : '/img/users/default.jpg')
+                  img.overview-box__img(src=photoUrl, alt='Lead guide')
                 else
                    img.overview-box__img(src='/img/users/default.jpg', alt='Lead guide')
                 if guide.role === 'guide'
@@ -89,7 +91,8 @@ block content
   section.section-pictures
     each img , i in tour.images
       .picture-box
-        img.picture-box__img(src=`${img}`, alt=`${tour.name} Tour--${i + 1}` , class = `picture-box__img--${i + 1}`)
+        - const photoUrl = img.startsWith('http') ? img : `/img/tours/${img}`
+        img.picture-box__img(src=photoUrl, alt=`${tour.name} Tour--${i + 1}` , class = `picture-box__img--${i + 1}`)
 
 
   section.section-map
