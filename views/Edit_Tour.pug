@@ -3,71 +3,110 @@ extends base
 block content
   .section.section--centered
     .form-container
-      h2.heading-secondary.h2_create #{tour.name} Tour
+      h2.heading-secondary.h2_create Edit #{tour.name} Tour
 
-      form.form(method='POST', action='/api/v1/tours', enctype='multipart/form-data')
+      form.form.edit-form(enctype='multipart/form-data')
+        // Name
         .form__group
           label.form__label(for='name') Name
-          input.form__input(type='text' name='name' value=tour.name id='name' required)
+          input.form__input#name(type='text', name='name', required, value=tour.name || '')
 
+        // Price
         .form__group
           label.form__label(for='price') Price
-          input.form__input(type='number' name='price' value=tour.price id='price' required)
+          input.form__input#price(type='number', name='price', required, value=tour.price || '')
 
+        // Duration
         .form__group
           label.form__label(for='duration') Duration (in days)
-          input.form__input(type='number' name='duration' value=tour.duration id='duration' required)
+          input.form__input#duration(type='number', name='duration', required, value=tour.duration || '')
 
+        // Max group size
         .form__group
           label.form__label(for='maxGroupSize') Max Group Size
-          input.form__input(type='number' name='maxGroupSize' value=tour.maxGroupSize id='maxGroupSize' required)
+          input.form__input#maxGroupSize(type='number', name='maxGroupSize', required, value=tour.maxGroupSize || '')
 
+        // Difficulty
         .form__group
           label.form__label(for='difficulty') Difficulty
-          select.form__input(name='difficulty' id='difficulty')
-            option(value='easy') Easy
-            option(value='medium') Medium
-            option(value='hard') Hard
+          select.form__input#difficulty(name='difficulty', required)
+            option(value='easy', selected=tour.difficulty === 'easy') Easy
+            option(value='medium', selected=tour.difficulty === 'medium') Medium
+            option(value='hard', selected=tour.difficulty === 'hard') Hard
 
+        // Summary
         .form__group
           label.form__label(for='summary') Summary
-          textarea.form__input(name='summary' value=tour.summary id='summary' required)
+          textarea.form__input#summary(name='summary', required)= tour.summary || ''
 
+        // Description
         .form__group
           label.form__label(for='description') Description
-          textarea.form__input(name='description' value=tour.description id='description' required)
+          textarea.form__input#description(name='description', required)= tour.description || ''
 
+        // Ratings
         .form__group
           label.form__label(for='ratingsAverage') Ratings Average
-          input.form__input(type='number' step='0.1' name='ratingsAverage' id='ratingsAverage' value=tour.ratingsAverage required)
+          input.form__input#ratingsAverage(type='number', step='0.1', name='ratingsAverage', required, value=tour.ratingsAverage || 0)
 
         .form__group
           label.form__label(for='ratingsQuantity') Ratings Quantity
-          input.form__input(type='number' name='ratingsQuantity' id='ratingsQuantity' value=tour.ratingsQuantity required)
+          input.form__input#ratingsQuantity(type='number', name='ratingsQuantity', required, value=tour.ratingsQuantity || 0)
 
+        // Guides
         .form__group
-          label.form__label(for='guides') Guides
-          input.form__input(type='text' name='guides' id='guides' placeholder='id for user , id2' value=tour.guides?tour.guides.map(g => g.id).join(',') : '')
+          label.form__label(for='guides') Guides (IDs séparés par des virgules)
+          input.form__input#guides(
+            type='text',
+            name='guides',
+            placeholder='ex: id1,id2',
+            value=tour.guides ? tour.guides.map(g => g.id).join(',') : ''
+          )
 
+        // Locations
         .form__group
-          label.form__label(for='locations') locations
-          input.form__input(type='text', name='locations', id='locations' ,value=tour.locations?tour.locations.map(l=> l.description).join(',') : '' , placeholder='Ville')
+          label.form__label(for='locations') Locations (séparées par des virgules)
+          input.form__input#locations(
+            type='text',
+            name='locations',
+            placeholder='ex: Tikejda, Col de Tirourda, Akfadou',
+            value=tour.locations ? tour.locations.map(l => l.description).join(', ') : ''
+          )
 
+        // Image cover
         .form__group
           label.form__label(for='imageCover') Image Cover
-          input.form__input(type='file' name='imageCover' id='imageCover' accept='image/*')
+          input.form__input#imageCover(type='file', name='imageCover', accept='image/*')
+          if tour.imageCover
+            img(src=tour.imageCover.startsWith('http') ? tour.imageCover : `/img/tours/${tour.imageCover}`, 
+                alt='Current cover', 
+                style='width:100px;height:70px;margin-top:5px;border-radius:8px;object-fit:cover;')
 
+        // Images
         .form__group
           label.form__label(for='images') Images (jusqu’à 3)
-          input.form__input(type='file' name='images' id='images' accept='image/*' multiple)
+          input.form__input#images(type='file', name='images', accept='image/*', multiple)
+          if tour.images && tour.images.length
+            each img, i in tour.images
+              img(src=img.startsWith('http') ? img : `/img/tours/${img}`,
+                  alt=`Tour image ${i + 1}`,
+                  style='width:90px;height:65px;margin:5px;border-radius:8px;object-fit:cover;')
 
+        // Start Dates
         .form__group
           label.form__label(for='startDates') Start Dates (YYYY-MM-DD)
-          input.form__input(type='text' , name='startDates'  , id='startDates' , placeholder='2025-08-01,2025-09-15')
+          input.form__input#startDates(
+            type='text',
+            name='startDates',
+            placeholder='2025-08-01,2025-09-15',
+            value=tour.startDates ? tour.startDates.map(d => d.toISOString().split("T")[0]).join(',') : ''
+          )
 
+        // Secret Tour
         .form__group
           label.form__label(for='secretTour') Secret Tour?
-          input(type='checkbox' name='secretTour' id='secretTour')
+          input#secretTour(type='checkbox', name='secretTour', checked=tour.secretTour)
 
-        button.btn.btn--green.btn--primary.btn_Edit(type='submit', data-tourid=tour.id) Edit Tour
+        // Buttons
+        button.btn.btn--green.btn--primary.btn_Edit(type='submit', data-tourid=tour.id) Save Changes
         a.btn.btn--red.btn--primary.Cancel(href='/ManageTours') Cancel
