@@ -158,27 +158,20 @@ if (Createform) {
 }
 
 // Edit Tour
-const EditTour = document.querySelector('.edit-form');
-if (EditTour) {
-  EditTour.addEventListener('submit', (e) => {
+
+const editForm = document.querySelector('.edit-form');
+if (editForm) {
+  editForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const btn = EditTour.querySelector('.btn_Edit');
-    btn.textContent = 'Processing...';
-    btn.disabled = true;
-    try {
-      // Crée automatiquement un FormData avec tous les champs du formulaire
-      const formData = new FormData(EditTour);
+    // Crée automatiquement un FormData avec tous les champs du formulaire
+    const formData = new FormData(editForm);
 
-      // Récupérer l'ID du tour à modifier (par ex. via data attribute)
-      const tourId = btn.dataset.tourid;
+    // Récupérer l'ID du tour à modifier (par ex. via data attribute)
+    const tourId = editForm.dataset.tourid;
 
-      // Appeler la fonction d’édition
-      editTour(formData, tourId);
-    } finally {
-      btn.textContent = 'Edit Tour';
-      btn.disabled = false;
-    }
+    // Appeler la fonction d’édition
+    editTour(formData, tourId);
   });
 }
 
