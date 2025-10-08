@@ -65,12 +65,14 @@ block content
 
         // Locations
         .form__group
-          label.form__label(for='locations') Locations (séparées par des virgules)
+          label.form__label(for='locations') Locations (format JSON)
           input.form__input#locations(
             type='text',
             name='locations',
-            placeholder='ex: Tikejda, Col de Tirourda, Akfadou',
-            value=tour.locations ? tour.locations.map(l => l.description).join(', ') : ''
+            placeholder='ex: {description: "Ghardaïa Ville", coordinates: [3.678, 32.483]}',
+            value=tour.locations && tour.locations.length
+              ? JSON.stringify(tour.locations)
+              : ''
           )
 
         // Image cover
@@ -80,7 +82,8 @@ block content
           if tour.imageCover
             img(src=tour.imageCover.startsWith('http') ? tour.imageCover : `/img/tours/${tour.imageCover}`, 
                 alt='Current cover', 
-                style='width:100px;height:70px;margin-top:5px;border-radius:8px;object-fit:cover;')
+                class='image',
+                )
 
         // Images
         .form__group
@@ -90,7 +93,7 @@ block content
             each img, i in tour.images
               img(src=img.startsWith('http') ? img : `/img/tours/${img}`,
                   alt=`Tour image ${i + 1}`,
-                  style='width:90px;height:65px;margin:5px;border-radius:8px;object-fit:cover;')
+                  class='image')
 
         // Start Dates
         .form__group
