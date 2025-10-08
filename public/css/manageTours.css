@@ -271,3 +271,114 @@
     padding: 1.1rem 0.3rem 1.1rem 0.3rem;
   }
 }
+
+/*************** EDIT TOUR PAGE ***************/
+.form-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  background: #fff;
+  padding: 2.5rem 3rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.form__group {
+  margin-bottom: 1.6rem;
+}
+
+.form__label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.form__input,
+textarea.form__input,
+select.form__input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.4px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border 0.2s ease;
+}
+
+.form__input:focus {
+  border-color: #1ed760;
+  outline: none;
+  box-shadow: 0 0 0 3px #1ed76022;
+}
+
+/*************** IMAGE PREVIEW ***************/
+.form__group img {
+  width: 120px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 5px;
+  border: 2px solid #f2f2f2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form__group img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* grid layout for multiple images */
+.form__group img + img {
+  margin-left: 6px;
+}
+
+@media (min-width: 600px) {
+  .form__group img {
+    width: 130px;
+    height: 90px;
+  }
+}
+
+/*************** BUTTONS ***************/
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.btn--green {
+  background-color: #1ed760;
+  color: white;
+}
+
+.btn--green:hover {
+  background-color: #19c657;
+}
+
+.btn--red {
+  background-color: #ff4d4d;
+  color: #fff;
+}
+
+.btn--red:hover {
+  background-color: #e93d3d;
+}
+
+/*************** RESPONSIVE ***************/
+@media (max-width: 600px) {
+  .form-container {
+    padding: 1.5rem;
+  }
+  .form__group img {
+    width: 95px;
+    height: 70px;
+  }
+}
