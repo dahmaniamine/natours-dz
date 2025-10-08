@@ -1,14 +1,9 @@
 import axios from 'axios';
 import { showAlert } from './showAlert.js';
 
-export const editUser = async (data, userId, hasPhoto = false) => {
+export const editUser = async (data, userId) => {
   try {
-    const headers = hasPhoto
-      ? { 'Content-Type': 'multipart/form-data' }
-      : { 'Content-Type': 'application/json' };
-
-    const res = await axios.patch(`/api/v1/users/${userId}`, data, { headers });
-
+    const res = await axios.patch(`/api/v1/users/${userId}`, data);
     if (res.data.status === 'success') {
       showAlert('success', 'Utilisateur modifié');
       // eslint-disable-next-line no-restricted-globals

@@ -193,6 +193,7 @@ if (EditUser) {
     btn.disabled = true;
     try {
       const formdata = new FormData(EditUser);
+
       editUser(formdata, btn.dataset.userid);
     } finally {
       btn.textContent = 'Edit User';
