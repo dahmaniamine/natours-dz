@@ -8,24 +8,26 @@ block content
       form.form
         .form__group
           label.form__label(for='name') Name
-          input.form__input(type='text', name='name', id='name', required, value=user.name)
+          input.form__input(type='text', name='name', id='name', required, value=useredit.name)
 
         .form__group
           label.form__label(for='email') Email address
-          input.form__input(type='email', name='email', id='email', required, value=user.email)
+          input.form__input(type='email', name='email', id='email', required, value=useredit.email)
 
         .form__group
           label.form__label(for='role') Role
           select.form__input(name='role', id='role', required)
-            option(value='user', selected=user.role==='user') User
-            option(value='guide', selected=user.role==='guide') Guide
-            option(value='lead-guide', selected=user.role==='lead-guide') Lead Guide
-            option(value='admin', selected=user.role==='admin') Admin
+            option(value='user', selected=useredit.role==='user') User
+            option(value='guide', selected=useredit.role==='guide') Guide
+            option(value='lead-guide', selected=useredit.role==='lead-guide') Lead Guide
+            option(value='admin', selected=useredit.role==='admin') Admin
 
         .form__group
           label.form__label(for='photo') Profile Photo
           input.form__input(type='file', name='photo', id='photo', accept='image/*')
-          if user.photo
-            img(src=`/img/users/${user.photo}`, alt='Current photo', style='width:64px;height:64px;margin-top:8px;border-radius:50%;box-shadow:0 0 0 3px #1ed76044;')
+          if useredit.photo
+            - const photoUrl = useredit.photo && useredit.photo.startsWith('http') ? useredit.photo : (useredit.photo ? `/img/users/${useredit.photo}` : '/img/users/default.jpg')
+            img(src=photoUrl, alt='Current photo', style='width:64px;height:64px;margin-top:8px;border-radius:50%;box-shadow:0 0 0 3px #1ed76044;')
 
-        button.btn.btn--green.btn--primary.EditUser(type='submit', data-userid=user.id) Save 
+        button.btn.btn--green.btn--primary.EditUser(type='submit', data-userid=useredit.id) Save 
+        a.btn.btn--red.btn--primary.Cancel(href='/ManageUsers') Cancel

@@ -113,13 +113,13 @@ exports.EditTour = async (req, res, next) => {
 exports.EditUser = async (req, res, next) => {
   const userid = req.params.id;
 
-  const user = await User.findById(userid);
-  if (!user) {
+  const useredit = await User.findById(userid);
+  if (!useredit) {
     return new AppError('no user found');
   }
   res.status(200).render('EditUser', {
     title: 'Edit User',
-    user,
+    useredit,
   });
 };
 
