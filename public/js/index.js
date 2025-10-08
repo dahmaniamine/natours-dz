@@ -72,7 +72,7 @@ if (updateForm) {
 
     try {
       const form = new FormData(updateForm);
-      await updateSettings(form, 'data', fileInput.files.length > 0);
+      await updateSettings(form, 'data', true);
     } finally {
       btn.textContent = 'Save changes';
       btn.disabled = false;
