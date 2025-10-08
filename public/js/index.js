@@ -71,15 +71,7 @@ if (updateForm) {
     btn.disabled = true;
 
     try {
-      const form = new FormData();
-      form.append('name', document.getElementById('name').value);
-      form.append('email', document.getElementById('email').value);
-
-      const fileInput = document.getElementById('photo');
-      if (fileInput.files.length > 0) {
-        form.append('photo', fileInput.files[0]); // ✅ important
-      }
-
+      const form = new FormData(updateForm);
       await updateSettings(form, 'data', fileInput.files.length > 0);
     } finally {
       btn.textContent = 'Save changes';
@@ -139,49 +131,77 @@ if (bookingBtn) {
 document.querySelectorAll('.btn-deletee').forEach((btn) => {
   btn.addEventListener('click', (e) => {
     e.preventDefault();
+
     deleteTour(btn.dataset.tours);
   });
 });
 
-const form = document.querySelector('.create-form');
-if (form) {
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const tourData = new FormData(form);
-    createTour(tourData);
-  });
-}
-const editForm = document.querySelector('.edit-form');
+// Create Tour
 
-if (editForm) {
-  editForm.addEventListener('submit', (e) => {
+const Createform = document.querySelector('.create-form');
+if (Createform) {
+  Createform.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    // Crée automatiquement un FormData avec tous les champs du formulaire
-    const formData = new FormData(editForm);
+    const btn = Createform.querySelector('.btn_Create');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
 
-    // Récupérer l'ID du tour à modifier (par ex. via data attribute)
-    const tourId = editForm.dataset.tourid;
-
-    // Appeler la fonction d’édition
-    editTour(formData, tourId);
+    try {
+      const tourData = new FormData(Createform);
+      createTour(tourData);
+    } finally {
+      btn.textContent = 'Add Tour';
+      btn.disabled = false;
+    }
   });
 }
 
-// -------- Users
-const editUserBtn = document.querySelector('.EditUser');
-if (editUserBtn) {
-  editUserBtn.addEventListener('click', (e) => {
+// Edit Tour
+const EditTour = document.querySelector('.edit-form');
+if (EditTour) {
+  EditTour.addEventListener('submit', (e) => {
     e.preventDefault();
-    const body = {
-      name: document.getElementById('name').value,
-      email: document.getElementById('email').value,
-      role: document.getElementById('role').value,
-    };
-    editUser(body, editUserBtn.dataset.userid);
+
+    const btn = EditTour.querySelector('.btn_Edit');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+    try {
+      // Crée automatiquement un FormData avec tous les champs du formulaire
+      const formData = new FormData(EditTour);
+
+      // Récupérer l'ID du tour à modifier (par ex. via data attribute)
+      const tourId = EditTour.dataset.tourid;
+
+      // Appeler la fonction d’édition
+      editTour(formData, tourId);
+    } finally {
+      btn.textContent = 'Edit Tour';
+      btn.disabled = false;
+    }
   });
 }
 
+// ------------------- Users
+// Edit User
+const EditUser = document.querySelector('.EditForm');
+if (EditUser) {
+  EditUser.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = EditUser.querySelector('.EditUser');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+    try {
+      const formdata = new FormData(EditUser);
+      editUser(formdata, EditUser.dataset.userid);
+    } finally {
+      btn.textContent = 'Edit User';
+      btn.disabled = false;
+    }
+  });
+}
+
+// Delete User
 document.querySelectorAll('.btn-modern--delete').forEach((btn) => {
   btn.addEventListener('click', (e) => {
     e.preventDefault();
