@@ -82,11 +82,11 @@ block content
                   span.overview-box__label Lead guide
                 span.overview-box__text= guide.name
    
-        .description-box
-          h2.heading-secondary.ma-bt-lg About the #{tour.name} tour
-          - const paragraph = tour.description.split('\n');
-          each pg in paragraph
-            p.description__text= pg
+          .description-box
+            h2.heading-secondary.ma-bt-lg About the #{tour.name} tour
+            - const paragraph = tour.description.split('\n');
+            each pg in paragraph
+              p.description__text= pg
 
   section.section-pictures
     each img , i in tour.images
@@ -108,8 +108,8 @@ block content
     .cta
       .cta__img.cta__img--logo
         img(src='/img/logo-white.png', alt='Natours logo')
-      img.cta__img.cta__img--1(src=`${tour.images[1]}`, alt= tour.name)
-      img.cta__img.cta__img--2(src=`${tour.images[2]}`, alt= tour.name)
+      img.cta__img.cta__img--1(src=tour.images[0].startsWith('http') ? tour.images[0] : `/img/tours/${tour.images[0]}`, alt= tour.name)
+      img.cta__img.cta__img--2(src=tour.images[1].startsWith('http') ? tour.images[1] : `/img/tours/${tour.images[1]}`, alt= tour.name)
 
       .cta__content
         h2.heading-secondary What are you waiting for?

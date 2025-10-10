@@ -180,6 +180,7 @@ if (editForm) {
         'summary',
         'description',
         'startDates',
+        'guides',
       ];
 
       fields.forEach((field) => {
@@ -193,6 +194,13 @@ if (editForm) {
               .filter((d) => d !== '');
             // Ajoute chaque date séparément (pour Mongoose)
             dates.forEach((date) => formData.append('startDates', date));
+          } else if (field === 'guides') {
+            // Transforme "id1,id2,id3" → ['id1','id2','id3']
+            const guides = input.value
+              .split(',')
+              .map((d) => d.trim())
+              .filter((d) => d !== '');
+            guides.forEach((g) => formData.append('guides', g));
           } else {
             formData.append(field, input.value.trim());
           }

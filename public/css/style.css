@@ -352,7 +352,9 @@ body {
 }
 
 .header__hero {
-  height: 100%;
+  position: relative;
+  height: 70vh;
+  overflow: hidden;
 }
 
 .header__hero-img {
