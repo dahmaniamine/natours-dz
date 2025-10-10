@@ -140,7 +140,7 @@ document.querySelectorAll('.btn-deletee').forEach((btn) => {
 
 const Createform = document.querySelector('.create-form');
 if (Createform) {
-  Createform.addEventListener('submit', (e) => {
+  Createform.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const btn = Createform.querySelector('.btn_Create');
@@ -148,8 +148,60 @@ if (Createform) {
     btn.disabled = true;
 
     try {
-      const tourData = new FormData(Createform);
-      createTour(tourData);
+      const tourData = new FormData();
+      const fields = [
+        'name',
+        'duration',
+        'maxGroupSize',
+        'difficulty',
+        'price',
+        'summary',
+        'description',
+        'location',
+        'startDates',
+        'guides',
+      ];
+
+      fields.forEach((field) => {
+        const input = Createform.querySelector(`[name="${field}"]`);
+        if (input && input.value.trim() !== '') {
+          if (field === 'startDates') {
+            // Transforme "2024-09-12,2024-11-22" → ['2024-09-12','2024-11-22']
+            const dates = input.value
+              .split(',')
+              .map((d) => d.trim())
+              .filter((d) => d !== '');
+            // Ajoute chaque date séparément (pour Mongoose)
+            dates.forEach((date) => tourData.append('startDates', date));
+          } else if (field === 'guides') {
+            // Transforme "id1,id2,id3" → ['id1','id2','id3']
+            const guides = input.value
+              .split(',')
+              .map((d) => d.trim())
+              .filter((d) => d !== '');
+            guides.forEach((g) => tourData.append('guides', g));
+          } else if (field === 'location') {
+            const locArray = JSON.parse(`[${input.value}]`); // convertit en tableau d’objets JS
+            tourData.append('locations', JSON.stringify(locArray));
+          } else {
+            tourData.append(field, input.value.trim());
+          }
+        }
+      });
+
+      // Image de couverture
+      const imageCover = Createform.querySelector('input[name="imageCover"]');
+      if (imageCover && imageCover.files[0]) {
+        tourData.append('imageCover', imageCover.files[0]);
+      }
+
+      // Images multiples
+      const images = Createform.querySelector('input[name="images"]');
+      if (images && images.files.length > 0) {
+        [...images.files].forEach((file) => tourData.append('images', file));
+      }
+
+      await createTour(tourData);
     } finally {
       btn.textContent = 'Add Tour';
       btn.disabled = false;
