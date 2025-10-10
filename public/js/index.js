@@ -171,7 +171,6 @@ if (editForm) {
       const formData = new FormData();
       const tourId = btn.dataset.tourid;
 
-      // Champs simples à vérifier
       const fields = [
         'name',
         'duration',
@@ -183,21 +182,30 @@ if (editForm) {
         'startDates',
       ];
 
-      // Ajoute uniquement les champs existants et non vides
       fields.forEach((field) => {
         const input = editForm.querySelector(`[name="${field}"]`);
         if (input && input.value.trim() !== '') {
-          formData.append(field, input.value);
+          if (field === 'startDates') {
+            // Transforme "2024-09-12,2024-11-22" → ['2024-09-12','2024-11-22']
+            const dates = input.value
+              .split(',')
+              .map((d) => d.trim())
+              .filter((d) => d !== '');
+            // Ajoute chaque date séparément (pour Mongoose)
+            dates.forEach((date) => formData.append('startDates', date));
+          } else {
+            formData.append(field, input.value.trim());
+          }
         }
       });
 
-      // Gestion de l’image de couverture
+      // Image de couverture
       const imageCover = editForm.querySelector('input[name="imageCover"]');
       if (imageCover && imageCover.files[0]) {
         formData.append('imageCover', imageCover.files[0]);
       }
 
-      // Gestion des images multiples
+      // Images multiples
       const images = editForm.querySelector('input[name="images"]');
       if (images && images.files.length > 0) {
         [...images.files].forEach((file) => formData.append('images', file));
