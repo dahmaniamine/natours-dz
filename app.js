@@ -23,7 +23,7 @@ const GlobalErrorHandler = require('./controllers/errorcontoller');
 // start express app
 const app = express();
 
-app.enable('trust proxy');
+app.enable('trust proxy', 1);
 
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
@@ -39,7 +39,7 @@ app.use(
   }),
 );
 */
-/*
+
 app.options(
   '*',
   cors({
@@ -48,7 +48,6 @@ app.options(
     credentials: true,
   }),
 );
-*/
 
 //security http
 app.use(helmet());
