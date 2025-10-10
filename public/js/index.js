@@ -72,7 +72,8 @@ if (updateForm) {
 
     try {
       const form = new FormData(updateForm);
-      await updateSettings(form, 'data', true);
+      const hashphoto = form.get('photo') && form.get('photo').size > 0;
+      await updateSettings(form, 'data', hashphoto);
     } finally {
       btn.textContent = 'Save changes';
       btn.disabled = false;
