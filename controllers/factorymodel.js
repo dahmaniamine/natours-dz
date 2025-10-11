@@ -61,6 +61,9 @@ exports.getone = (model, pop) =>
 
 exports.updateone = (model) =>
   catchAsync(async (req, res, next) => {
+    if (req.body.locations && typeof req.body.locations === 'string') {
+      req.body.locations = JSON.parse(req.body.locations);
+    }
     const doc = await model.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       upsert: false,

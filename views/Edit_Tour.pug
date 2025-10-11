@@ -62,6 +62,15 @@ block content
             placeholder='ex: id1,id2',
             value=tour.guides ? tour.guides.map(g => g.id).join(',') : ''
           )
+        // Locations
+        .form__group
+          label.form__label(for='locations') Locations (format: {"type":"Point","coordinates":[lng,lat],"description":"desc","day":num}, séparés par des virgules)
+          input.form__input#locations(
+            type='text',
+            name='locations',
+            placeholder='ex: {"type":"Point","coordinates":[-118.113491,34.111745],"description":"desc","day":1},{"type":"Point","coordinates":[-118.113491,34.111745],"description":"desc2","day":2}',
+            value=tour.locations ? tour.locations.map(loc => JSON.stringify(loc)).join(',') : ''
+          )
 
         // Image cover
         .form__group

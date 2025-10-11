@@ -182,7 +182,7 @@ if (Createform) {
             guides.forEach((g) => tourData.append('guides', g));
           } else if (field === 'location') {
             const locArray = JSON.parse(`[${input.value}]`); // convertit en tableau d’objets JS
-            tourData.append('locations', JSON.stringify(locArray));
+            tourData.append('location', JSON.stringify(locArray));
           } else {
             tourData.append(field, input.value.trim());
           }
@@ -233,6 +233,7 @@ if (editForm) {
         'description',
         'startDates',
         'guides',
+        'location',
       ];
 
       fields.forEach((field) => {
@@ -253,6 +254,9 @@ if (editForm) {
               .map((d) => d.trim())
               .filter((d) => d !== '');
             guides.forEach((g) => formData.append('guides', g));
+          } else if (field === 'location') {
+            const locArray = JSON.parse(`[${input.value}]`); // convertit en tableau d’objets JS
+            formData.append('location', JSON.stringify(locArray));
           } else {
             formData.append(field, input.value.trim());
           }
