@@ -82,13 +82,13 @@ block content
                   span.overview-box__label Lead guide
                 span.overview-box__text= guide.name
    
-          .description-box
-            h2.heading-secondary.ma-bt-lg About the #{tour.name} tour
-            - const paragraph = tour.description.split('\n');
-            each pg in paragraph
-              p.description__text= pg
+      .description-box
+        h2.heading-secondary.ma-bt-lg About the #{tour.name} tour
+        - const paragraph = tour.description.split('\n');
+        each pg in paragraph
+          p.description__text= pg
         
-        
+       
   section.section-pictures
     each img , i in tour.images
       .picture-box
