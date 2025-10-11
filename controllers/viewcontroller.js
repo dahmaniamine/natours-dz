@@ -3,6 +3,7 @@ const Tour = require('../models/tourmodel');
 const Booking = require('../models/bookingmodel');
 const AppError = require('../utiles/appError');
 const User = require('../models/usermodel');
+const Review = require('../models/reviewmodel');
 //const User = require('../models/usermodel');
 exports.getViews = catchasync(async (req, res, next) => {
   //1- Get Data
@@ -124,3 +125,28 @@ exports.EditUser = async (req, res, next) => {
 };
 
 exports.DeleteTour = async (req, res, next) => {};
+
+//*********** Reviews ****************/
+exports.manageReviews = async (req, res, next) => {
+  try {
+    const reviews = await Review.find()
+      .populate({ path: 'user', select: 'name photo' })
+      .populate({ path: 'tour', select: 'name' })
+      .lean();
+
+    if (reviews.length === 0) {
+      return res.status(200).render('manageReviews', {
+        title: 'Manage Reviews',
+        reviews: [],
+        message: 'No reviews found',
+      });
+    }
+
+    res.status(200).render('manageReviews', {
+      title: 'Manage Reviews',
+      reviews,
+    });
+  } catch (err) {
+    next(err);
+  }
+};

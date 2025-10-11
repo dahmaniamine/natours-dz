@@ -336,7 +336,7 @@ body {
 
 .section-header {
   position: relative;
-  height: 38vw;
+  height: 45vw;
   clip-path: polygon(
     0 0,
     100% 0,
@@ -376,7 +376,7 @@ body {
     to(#28b487)
   );
   background-image: linear-gradient(to right bottom, #7dd56f, #28b487);
-  opacity: 0.85;
+  opacity: 0.7;
 }
 
 .heading-box {
@@ -1395,4 +1395,176 @@ body {
 .btn_Create {
   font-size: 1.8rem !important;
   padding: 1rem !important;
+}
+
+/* ***********************************/
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 3rem;
+  margin-top: 2rem;
+  padding: 0 2rem;
+}
+
+.review-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(0, 128, 0, 0.08);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 128, 0, 0.15);
+}
+
+.review-card__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.review-card__photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #00b894;
+}
+
+.review-card__user {
+  flex: 1;
+}
+
+.review-card__name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.review-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.star-icon {
+  width: 16px;
+  height: 16px;
+  color: #00b894;
+  fill: #00b894;
+}
+
+.star-icon--empty {
+  color: #c3e6c0;
+  fill: #c3e6c0;
+}
+
+.review-card__rating-value {
+  margin-left: 6px;
+  color: #00b894;
+  font-weight: 600;
+}
+
+.review-card__content {
+  color: #555;
+  line-height: 1.6;
+  margin: 1rem 0;
+  font-style: italic;
+}
+
+.review-card__tour {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #2c3e50;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.review-card__tour svg {
+  color: #27ae60;
+  width: 18px;
+  height: 18px;
+}
+
+.review-card__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  border-top: 1px solid #e9f5e7;
+  padding-top: 0.8rem;
+}
+.review_txt {
+  font-size: 1.6rem;
+  color: #333;
+  line-height: 1.6;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+/* 🌿 Modern Tour Badge Styling */
+.review-card__tour {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2e7d32;
+  border: 1px solid rgba(46, 125, 50, 0.25);
+  border-radius: 50px;
+  background: linear-gradient(
+    135deg,
+    rgba(200, 255, 200, 0.35),
+    rgba(255, 255, 255, 0.7)
+  );
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 6px rgba(46, 125, 50, 0.08);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  width: fit-content;
+}
+
+.review-card__tour:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(200, 255, 200, 0.55),
+    rgba(255, 255, 255, 0.85)
+  );
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(46, 125, 50, 0.15);
+}
+
+/* 🗺️ Icon Style */
+.review-card__tour svg.icon {
+  width: 18px;
+  height: 18px;
+  fill: #2e7d32;
+}
+
+/* ✨ Deleted Tour (Muted Style) */
+.review-card__tour.text-muted {
+  color: #888;
+  border-color: rgba(180, 180, 180, 0.4);
+  background: rgba(245, 245, 245, 0.7);
+  box-shadow: none;
+}
+
+.review-card__tour.text-muted svg.icon {
+  fill: #888;
+}
+
+/* Optional: Slight spacing adjustment for alignment */
+.review-card__tour span {
+  font-weight: 600;
+}
+.review-card__tour strong {
+  font-weight: 700;
+  color: #1b5e20;
 }

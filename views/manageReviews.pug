@@ -1,0 +1,62 @@
+extends base
+
+block content
+  main.mainn
+    .user-view
+      .user-view__content
+        .user-view__form-container
+          h2.heading-secondary.ma-bt-md Manage Reviews
+
+  
+
+          if reviews.length === 0
+            p.text-center No reviews found.
+          else
+            .review-grid
+              each review in reviews
+                .review-card
+                  // Header
+                  .review-card__header
+                    if review.user && review.user.photo
+                      - const photoUrl = review.user.photo.startsWith('http') ? review.user.photo : `/img/users/${review.user.photo}`
+                      img.review-card__photo(src=photoUrl, alt=review.user.name)
+                    else
+                      img.review-card__photo(src='/img/users/default.jpg', alt='User deleted')
+
+                    .review-card__user
+                      if review.user
+                        h3.review-card__name= review.user.name
+                      else
+                        h3.review-card__name.text-muted User deleted
+
+                      // Stars & Rating
+                      .review-card__rating
+                        - const fullStars = Math.round(review.rating)
+                        - const emptyStars = 5 - fullStars
+                        each i in [...Array(fullStars)]
+                          svg.star-icon
+                            use(xlink:href='img/icons.svg#icon-star')
+                        each i in [...Array(emptyStars)]
+                          svg.star-icon.star-icon--empty
+                            use(xlink:href='img/icons.svg#icon-star')
+                        span.review-card__rating-value #{review.rating.toFixed(1)}
+
+                  // Review Content
+                  .review-card__content
+                    p.review_txt "#{review.review}"
+
+                  // Tour Info
+                  if review.tour
+                    .review-card__tour
+                      svg.icon
+                        use(xlink:href='img/icons.svg#icon-map-pin')
+                      span Tour:
+                      strong #{review.tour.name}
+                  else
+                    .review-card__tour.text-muted
+                      svg.icon
+                        use(xlink:href='img/icons.svg#icon-alert-circle')
+                      | Tour deleted
+
+
+            a.btn.btn--red.btn--primary.Cancel(href='/me') Cancel

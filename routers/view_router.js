@@ -18,6 +18,7 @@ route.get('/addTour', view.CreateTour);
 route.get('/EditTour/:id', view.EditTour);
 route.get('/ManageUsers', view.manageUsers);
 route.get('/EditUser/:id', view.EditUser);
+route.get('/ManageReviews', view.manageReviews);
 /*
 route.get('/UpdateTour', view.UpdateTour);
 route.get('/DeleteTour', view.DeleteTour);
