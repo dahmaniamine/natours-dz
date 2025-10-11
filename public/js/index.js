@@ -233,7 +233,7 @@ if (editForm) {
         'description',
         'startDates',
         'guides',
-        ' locations',
+        'locations',
       ];
 
       fields.forEach((field) => {
