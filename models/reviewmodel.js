@@ -35,7 +35,7 @@ reviewschema.pre(/^find/, function (next) {
   });
   next();
 });
-reviewschema.index({ user: 1, tour: 1 }, { unique: true });
+reviewschema.index({ user: 1, tour: 1 }, { unique: false });
 
 reviewschema.statics.calcAvg = async function (tourid) {
   //console.log(tourid);

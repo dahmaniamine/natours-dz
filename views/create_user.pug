@@ -1,0 +1,33 @@
+extends base 
+
+block content
+  .section.section--centered
+    .form-container
+      h2.heading-secondary.h2_create Add New User
+
+      form.form.create-user-form
+        .form__group
+          label.form__label(for='name') Full Name
+          input.form__input(type='text' name='name' id='name' required)
+
+        .form__group
+          label.form__label(for='email') Email address
+          input.form__input(type='email' name='email' id='email' required)
+
+        .form__group
+          label.form__label(for='password') Password
+          input.form__input(type='password' name='password' id='password' required)
+
+        .form__group
+          label.form__label(for='passwordConfirm') Confirm password
+          input.form__input(type='password' name='passwordConfirm' id='passwordConfirm' required)
+
+        .form__group
+          label.form__label(for='role') Select your role
+          select.form__input(name='role' id='role')
+            option(value='user') User
+            option(value='admin') Admin
+            option(value='guide') Guide
+            option(value='lead-guide') Lead Guide
+
+        button.btn.btn--green.btn--primary.btn_Create(type='submit') Add User

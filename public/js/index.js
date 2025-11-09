@@ -8,7 +8,8 @@ import { signup } from './signup.js';
 import { updateSettings } from './updateSettings.js';
 import { bookTour } from './booking.js';
 import { createTour, editTour, deleteTour } from './tours.js';
-import { editUser, deleteUser } from './users.js';
+import { createUser, editUser, deleteUser } from './users.js';
+import { createReview } from './reviews.js';
 
 // -------- Map
 const mapEl = document.getElementById('map');
@@ -313,3 +314,51 @@ document.querySelectorAll('.btn-modern--delete').forEach((btn) => {
     deleteUser(btn.dataset.user);
   });
 });
+
+// Reviews
+const ReviewForm = document.getElementById('review-Form');
+if (ReviewForm) {
+  ReviewForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = ReviewForm.querySelector('.btn-rv');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+
+    try {
+      const review = document.getElementById('review').value;
+      const rating = document.getElementById('rating').value;
+      const tour = btn.dataset.tourid;
+      const user = ReviewForm.dataset.userid;
+
+      await createReview({ review, rating, tour, user });
+    } finally {
+      btn.textContent = 'Submit Review';
+      btn.disabled = false;
+    }
+  });
+}
+
+// Create User
+const CreateUserForm = document.querySelector('.create-user-form');
+if (CreateUserForm) {
+  CreateUserForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const btn = CreateUserForm.querySelector('.btn_Create');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+
+    try {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const passwordConfirm = document.getElementById('passwordConfirm').value;
+      const role = document.getElementById('role').value;
+      console.log(name, email, password, passwordConfirm, role);
+      await createUser({ name, email, password, passwordConfirm, role });
+    } finally {
+      btn.textContent = 'Add User';
+      btn.disabled = false;
+    }
+  });
+}

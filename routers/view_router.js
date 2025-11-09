@@ -15,6 +15,7 @@ route.get('/login', view.login);
 route.get('/getBooking', view.getmybooking);
 route.get('/ManageTours', view.ManageTours);
 route.get('/addTour', view.CreateTour);
+route.get('/addUser', view.CreateUser);
 route.get('/EditTour/:id', view.EditTour);
 route.get('/ManageUsers', view.manageUsers);
 route.get('/EditUser/:id', view.EditUser);

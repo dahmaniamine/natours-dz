@@ -1568,3 +1568,47 @@ body {
   font-weight: 700;
   color: #1b5e20;
 }
+
+.review-form-container {
+  max-width: 60rem;
+  margin: 5rem auto;
+  background-color: #fff;
+  padding: 3rem 4rem;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+}
+
+.review-form-container h3 {
+  text-align: center;
+  color: #28b487;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.review-form textarea,
+.review-form select {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  font-size: 1.4rem;
+  resize: none;
+  margin-bottom: 1.5rem;
+}
+
+.review-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.7rem;
+  color: #555;
+}
+
+.review-form button {
+  display: block;
+  width: 100%;
+  padding: 1.2rem 2rem;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  border-radius: 0.8rem;
+}

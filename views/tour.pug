@@ -104,6 +104,30 @@ block content
       each review in tour.reviews
         +cardview(review)
 
+    if user
+      .review-form-container
+        form#review-Form.review-Form(data-tourid=tour.id data-userid=user.id)
+          h3.heading-secondary.ma-bt-md Leave a review
+
+          .form__group
+            label.form__label(for='review') Your review
+            textarea.form__input(
+              name='review'
+              id='review'
+              rows='4'
+              placeholder='Share your experience...'
+              required
+            )
+
+          .form__group
+            label.form__label(for='rating') Your rating
+            select.form__input(name='rating' id='rating' required)
+              option(value='' disabled selected) Select rating
+              each star in [1,2,3,4,5]
+                option(value=star)= `${star} Star${star > 1 ? 's' : ''}`
+
+          .form__group
+            button.btn-rv.btn--green.btn--primary(type='submit' , data-tourid=tour.id) Submit review
 
   section.section-cta
     .cta

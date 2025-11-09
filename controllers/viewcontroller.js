@@ -23,6 +23,8 @@ exports.getTour = catchasync(async (req, res, next) => {
     select: 'review user rating',
   });
 
+  const user = await User.findById(req.user.id);
+
   if (!tour) {
     return next(new AppError('no tour found with this name', 404));
   }
@@ -31,6 +33,7 @@ exports.getTour = catchasync(async (req, res, next) => {
   res.status(200).render('tour', {
     title: tour.name,
     tour,
+    user,
   });
 });
 
@@ -97,6 +100,13 @@ exports.CreateTour = async (req, res, next) => {
     title: 'Create New Tour',
   });
 };
+
+exports.CreateUser = async (req, res, next) => {
+  res.status(200).render('create_user', {
+    title: 'Create New User',
+  });
+};
+
 exports.EditTour = async (req, res, next) => {
   const tourid = req.params.id;
 

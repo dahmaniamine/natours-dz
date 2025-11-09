@@ -24,12 +24,16 @@ exports.getall = (model) =>
   });
 
 exports.createone = (model) =>
-  catchAsync(async (req, res) => {
-    await model.create(req.body);
+  catchAsync(async (req, res, next) => {
+    const data = await model.create(req.body);
+    console.log(data);
+    if (!data) {
+      return next(new AppError('erreur to create ', 404));
+    }
 
     res.status(200).json({
       status: 'success',
-      // data: doc,
+      data,
     });
   });
 
