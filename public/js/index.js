@@ -10,6 +10,15 @@ import { bookTour } from './booking.js';
 import { createTour, editTour, deleteTour } from './tours.js';
 import { createUser, editUser, deleteUser } from './users.js';
 import { createReview } from './reviews.js';
+const tooglebtn = document.querySelector('.header__toggle');
+const navmenu = document.querySelector('.nav--mobile');
+
+if (tooglebtn) {
+  tooglebtn.addEventListener('click', () => {
+    navmenu.classList.toggle('active');
+    tooglebtn.classList.toggle('active');
+  });
+}
 
 // -------- Map
 const mapEl = document.getElementById('map');
