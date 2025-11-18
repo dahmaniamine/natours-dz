@@ -1,7 +1,6 @@
 /* eslint-disable */
 import axios from 'axios';
 import { showAlert } from './showAlert.js';
-import e from 'express';
 
 export const logout = async () => {
   try {

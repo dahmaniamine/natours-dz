@@ -13,7 +13,7 @@ import { createReview } from './reviews.js';
 const tooglebtn = document.querySelector('.header__toggle');
 const navmenu = document.querySelector('.nav--mobile');
 
-if (tooglebtn) {
+if (tooglebtn && navmenu) {
   tooglebtn.addEventListener('click', () => {
     navmenu.classList.toggle('active');
     tooglebtn.classList.toggle('active');
@@ -40,8 +40,9 @@ if (loginForm) {
 
 // -------- Logout
 const logoutBtns = document.querySelectorAll('.nav__el--logout');
-if (logoutBtns)
+if (logoutBtns) {
   logoutBtns.forEach((btn) => btn.addEventListener('click', logout));
+}
 
 // -------- Signup
 const signupForm = document.querySelector('.from_signup');
