@@ -1,6 +1,7 @@
 /* eslint-disable */
 import axios from 'axios';
 import { showAlert } from './showAlert.js';
+import e from 'express';
 
 export const logout = async () => {
   try {
@@ -9,6 +10,6 @@ export const logout = async () => {
       location.assign('/');
     }
   } catch (err) {
-    showAlert('error', 'Impossible de se déconnecter');
+    showAlert('error', err.response.data.message);
   }
 };

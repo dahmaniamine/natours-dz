@@ -39,8 +39,9 @@ if (loginForm) {
 }
 
 // -------- Logout
-const logoutBtn = document.querySelector('.nav__el--logout');
-if (logoutBtn) logoutBtn.addEventListener('click', logout);
+const logoutBtns = document.querySelectorAll('.nav__el--logout');
+if (logoutBtns)
+  logoutBtns.forEach((btn) => btn.addEventListener('click', logout));
 
 // -------- Signup
 const signupForm = document.querySelector('.from_signup');
