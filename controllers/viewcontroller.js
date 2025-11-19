@@ -23,7 +23,11 @@ exports.getTour = catchasync(async (req, res, next) => {
     select: 'review user rating',
   });
 
-  const user = await User.findById(req.user.id);
+  // Only attempt to load the current user if `req.user` exists (user is authenticated)
+  let user;
+  if (req.user && req.user.id) {
+    user = await User.findById(req.user.id);
+  }
 
   if (!tour) {
     return next(new AppError('no tour found with this name', 404));
