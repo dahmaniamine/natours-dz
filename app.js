@@ -23,7 +23,7 @@ const GlobalErrorHandler = require('./controllers/errorcontoller');
 // start express app
 const app = express();
 
-app.enable('trust proxy', 1);
+app.enable('trust proxy');
 
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
@@ -43,7 +43,7 @@ app.use(
 app.options(
   '*',
   cors({
-    origin: 'https://natours-dz-cddb2612aabc.herokuapp.com',
+    origin: true, // Automatically allows the current domain (Render)
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   }),
